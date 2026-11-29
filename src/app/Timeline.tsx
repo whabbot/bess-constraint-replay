@@ -48,7 +48,12 @@ export function Timeline(props: { readonly model: DayScreen }): ReactElement {
 						))}
 					</select>
 				</label>
-				<button type="submit">Show day</button>
+				<script
+					dangerouslySetInnerHTML={{
+						__html:
+							"document.currentScript.parentElement.addEventListener('change',function(){this.requestSubmit()})",
+					}}
+				/>
 			</form>
 			{model.unavailable === "unknownDate" ? (
 				<p>This settlement date is not in the open fixture.</p>
