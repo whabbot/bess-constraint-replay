@@ -6,7 +6,7 @@ Read this index, then use the matching feature file. `scripts/verify.sh` runs ev
 
 - The checkout root contains `package.json` with name `bess-constraint-replay`.
 - Node is 22 or newer. `google-chrome` and `setsid` are on `PATH`.
-- The only data host is `https://data.elexon.co.uk`.
+- The data hosts are `https://data.elexon.co.uk` and `https://api.neso.energy`.
 - Evidence goes to `/tmp/bess-constraint-replay-verify/`. Cleanup does not delete that directory.
 - One verification holds `/tmp/bess-constraint-replay-verify.lock`. Do not start a second one.
 
@@ -23,3 +23,4 @@ Read this index, then use the matching feature file. `scripts/verify.sh` runs ev
 - [Loops and cost](loops-and-cost.md) counts loop findings and prices acceptance 27575.
 - [Month cache](month-cache.md) selects the proxy units and proves a warm run does no HTTP.
 - [Timeline](timeline.md) opens the day page in Chrome and changes the controls.
+- [Rule 3A](rule-3a.md) reads the counterfactual panel on that same page.

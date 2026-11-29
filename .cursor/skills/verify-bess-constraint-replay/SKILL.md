@@ -7,11 +7,11 @@ description: Drive bess-constraint-replay from a checkout and prove the open-dat
 
 Run this skill from the root of a checkout. It is the whole procedure. Do not read `docs/`, `README.md`, or `src/` to decide a pass, a flag, or a URL.
 
-The screen is the page an engineer opens. The three command checks are the other checks. Rule 3A is not in this checkout. Do not look for a counterfactual panel.
+The screen is the page an engineer opens. The three command checks are the other checks. The rule 3A panel is on that same page.
 
 ## Open data
 
-The checks call `https://data.elexon.co.uk` and no other data host. Do not set a client id, a client secret, a queue name, or a service-bus connection string. Do not call `elexon-insights-iris.servicebus.windows.net`. Do not call `archive.data.elexon.co.uk`. Do not pass `--write-fixture` or `--write-fixtures`.
+The checks call `https://data.elexon.co.uk` and `https://api.neso.energy`. Do not call any other data host. Do not set a client id, a client secret, a queue name, or a service-bus connection string. Do not call `elexon-insights-iris.servicebus.windows.net`. Do not call `archive.data.elexon.co.uk`. Do not pass `--write-fixture` or `--write-fixtures`.
 
 ## One run in a checkout
 
@@ -39,8 +39,8 @@ Required command lines:
 - Loops stdout contains `confirmed_findings 0`, `unconfirmed_findings 102`, `label systemBidCostEstimate`, `acceptance 27575`, `settlement_period 32`, `net_gbp 1443.210703`, `abs_gap_gbp 0.000000`, and `result pass`. `classify_ms` is below `100`. Exit code 0.
 - Cold cache stdout contains `constraintUnitProxy 2__PFLEX002`, `constraintUnitProxy E_ARBRB-1`, `constraintUnitProxy V__PHABI010`, and `result pass`. `http_requests` is greater than 0.
 - Warm cache stdout contains those three proxy lines, `http_requests 0`, and `result pass`. `warm_read_ms` is below `1000`.
-- Timeline stdout contains `timeline_url` ending in `/?date=2026-11-18&unit=E_ARBRB-1`, `banner Constraint-unit proxy`, an `estimate_text` line that starts with `Estimate total` and contains `GBP`, `loops_text Confirmed loops 0. Every loop is unconfirmed.`, `row 27575 32 -13.533333 -13.533333 unconfirmed`, `proxy_options 2__PFLEX002 E_ARBRB-1 V__PHABI010`, `unit_change_url /?date=2026-11-18&unit=2__PFLEX002`, `date_change_url /?date=2026-11-19&unit=2__PFLEX002`, `unknown_date This settlement date is not in the open fixture.`, `outside_proxy not offered`, and `result pass`.
-- Warm day-view stdout contains `warm_x_http_requests 0`. `warm_x_day_load_ms` is below `2000`. That header is the server handler clock, from the start of the request until the HTML is finished, after `cache/day-view` is filled.
+- Timeline stdout contains `timeline_url` ending in `/?date=2026-11-18&unit=E_ARBRB-1`, `banner Constraint-unit proxy`, an `estimate_text` line that starts with `Estimate total` and contains `GBP`, `loops_text Confirmed loops 0. Every loop is unconfirmed.`, `row 27575 32 -13.533333 -13.533333 unconfirmed`, `proxy_options 2__PFLEX002 E_ARBRB-1 V__PHABI010`, `group_value SCOTEX`, `period_value 32`, `rule3a notApplied`, `day_ahead SCOTEX at 2026-11-18T15:30:00. Day-ahead limit 3350 MW. Day-ahead flow 3087 MW.`, `unit_change_url /?date=2026-11-18&unit=2__PFLEX002&group=SCOTEX&period=32`, `group_change_url /?date=2026-11-18&unit=2__PFLEX002&group=SSE&period=32`, `period_change_url /?date=2026-11-18&unit=2__PFLEX002&group=SSE&period=31`, `date_change_url /?date=2026-11-19&unit=2__PFLEX002&group=SSE&period=31`, `unknown_date This settlement date is not in the open fixture.`, `outside_proxy not offered`, and `result pass`.
+- Warm day-view stdout contains `warm_x_http_requests 0`. `warm_x_day_load_ms` is below `2000`. That header is the server handler clock for Elexon quote reads, from the start of the request until the HTML is finished, after `cache/day-view` is filled. The warm server log line contains `http_requests 0 neso_http_requests 0`. The cold server log line contains `neso_http_requests` with a count above 0.
 - `git status --short -- fixtures src package.json` is empty.
 
 ## Launch
@@ -49,7 +49,7 @@ From the repo root, the script installs npm dependencies, deletes `cache/elexon`
 
 The page command is `npm start`, which runs `node --import tsx src/app/server.ts`. The script exports `PORT`. It uses `4173` when `http://127.0.0.1:4173/` does not answer. When that port answers, it binds a free port instead. It does not kill the other listener.
 
-Ready means the server log contains `timeline http://127.0.0.1:$PORT/` and a GET of `/?date=2026-11-18&unit=E_ARBRB-1` returns HTML that contains `Constraint-unit proxy` and `Estimate total`. The first GET waits on public Elexon price bodies. Give it up to 120 seconds.
+Ready means the server log contains `timeline http://127.0.0.1:$PORT/` and a GET of `/?date=2026-11-18&unit=E_ARBRB-1` returns HTML that contains `Constraint-unit proxy` and `Estimate total`. The first GET waits on public Elexon price bodies and one NESO day-ahead body. Give it up to 120 seconds. An omitted `group` renders as `SCOTEX`. An omitted `period` renders as `32`.
 
 ## Doctor
 
@@ -59,13 +59,13 @@ Doctor is read-only. Run it when a later step looks wrong.
 .cursor/skills/verify-bess-constraint-replay/scripts/doctor.sh /tmp/bess-constraint-replay-verify
 ```
 
-Before the server exists, the pass lines are `repo bess-constraint-replay`, `strip_types ok`, `fixtures present`, `browser google-chrome`, `network_host https://data.elexon.co.uk`, `iris_credentials not_used`, `server not_started`, and `doctor pass`. Node must be 22 or newer. `setsid` and `google-chrome` must be on `PATH`.
+Before the server exists, the pass lines are `repo bess-constraint-replay`, `strip_types ok`, `fixtures present`, `browser google-chrome`, `network_host https://data.elexon.co.uk`, `network_host https://api.neso.energy`, `iris_credentials not_used`, `server not_started`, and `doctor pass`. Node must be 22 or newer. `setsid` and `google-chrome` must be on `PATH`.
 
 After launch, the same command must also print `server_alive` and `day_http 200`. The pid it prints is the pid the launch wrote.
 
 ## Drive
 
-`scripts/verify.sh` drives every feature in [features/README.md](features/README.md), in this order: volume, loops and cost, month cache, timeline. Run one script. Do not run the four features in parallel. They share the public API and, inside one checkout, `cache/`.
+`scripts/verify.sh` drives every feature in [features/README.md](features/README.md), in this order: volume, loops and cost, month cache, timeline, rule 3A. Run one script. Do not run the features in parallel. They share the public APIs and, inside one checkout, `cache/`. The timeline and rule 3A features share one Chrome session.
 
 The timeline driver opens Chrome through Playwright's `channel: "chrome"`. It does not download a Playwright browser. The script installs `playwright@1.57.0` under the evidence directory.
 
@@ -82,7 +82,7 @@ The script writes proof to `/tmp/bess-constraint-replay-verify/`. Keep these fil
 
 ## Cleanup
 
-The script's exit trap kills the server process group recorded in `server.pid`, deletes `cache/elexon` and `cache/day-view` in that checkout, and removes the lock directory. It does not delete `/tmp/bess-constraint-replay-verify/`. A pass that deletes the screenshot or the stdout files is a fail.
+The script's exit trap kills the server process group recorded in `server.pid`, deletes `cache/elexon`, `cache/day-view`, and `cache/neso` in that checkout, and removes the lock directory. It does not delete `/tmp/bess-constraint-replay-verify/`. A pass that deletes the screenshot or the stdout files is a fail.
 
 Confirm the evidence files are still non-empty, then confirm `git status --short -- fixtures src package.json` is empty.
 

@@ -31,6 +31,7 @@ command -v google-chrome >/dev/null || fail "google-chrome is not on PATH"
 command -v setsid >/dev/null || fail "setsid is not on PATH"
 echo "browser google-chrome"
 echo "network_host https://data.elexon.co.uk"
+echo "network_host https://api.neso.energy"
 echo "iris_credentials not_used"
 
 if [[ -z "$EVIDENCE" || ! -f "$EVIDENCE/server.pid" ]]; then

@@ -20,7 +20,7 @@ cleanup() {
 			kill -- "-$pid" 2>/dev/null || kill "$pid" 2>/dev/null || true
 		fi
 	fi
-	rm -rf "$ROOT/cache/elexon" "$ROOT/cache/day-view"
+	rm -rf "$ROOT/cache/elexon" "$ROOT/cache/day-view" "$ROOT/cache/neso"
 	if [[ "$lock_held" == 1 ]]; then
 		rmdir "$LOCK" 2>/dev/null || true
 	fi
@@ -92,8 +92,10 @@ echo "+ $SKILL_DIR/scripts/doctor.sh $EVIDENCE"
 "$SKILL_DIR/scripts/doctor.sh" "$EVIDENCE" | tee "$EVIDENCE/doctor-before.txt"
 grep -Fxq "doctor pass" "$EVIDENCE/doctor-before.txt" || fail "doctor before launch failed"
 grep -Fxq "iris_credentials not_used" "$EVIDENCE/doctor-before.txt" || fail "doctor did not record open data"
+grep -Fxq "network_host https://data.elexon.co.uk" "$EVIDENCE/doctor-before.txt" || fail "doctor missed the Elexon host"
+grep -Fxq "network_host https://api.neso.energy" "$EVIDENCE/doctor-before.txt" || fail "doctor missed the NESO host"
 
-rm -rf "$ROOT/cache/elexon" "$ROOT/cache/day-view"
+rm -rf "$ROOT/cache/elexon" "$ROOT/cache/day-view" "$ROOT/cache/neso"
 
 run_exit volume node --experimental-strip-types src/volume-check.ts --live 2026-11-18
 require_line "$EVIDENCE/volume.txt" "settlement_date 2026-11-18"
@@ -175,6 +177,9 @@ done
 cold_requests="$(header_value "$EVIDENCE/timeline-cold.headers" "x-http-requests")"
 echo "cold_x_http_requests ${cold_requests}"
 [[ "$cold_requests" =~ ^[0-9]+$ && "$cold_requests" -gt 0 ]] || fail "first day view did no HTTP"
+cold_log="$(grep 'load_ms ' "$EVIDENCE/server.log" | head -n 1)"
+echo "cold_server_log ${cold_log}"
+[[ "$cold_log" == *"neso_http_requests "* && "$cold_log" != *"neso_http_requests 0"* ]] || fail "first day view did no NESO HTTP"
 
 echo "+ curl ${BASE}/?date=2026-11-18&unit=E_ARBRB-1"
 curl -sf --max-time 30 -D "$EVIDENCE/timeline-warm.headers" -o "$EVIDENCE/timeline-warm.html" "${BASE}/?date=2026-11-18&unit=E_ARBRB-1"
@@ -184,12 +189,23 @@ echo "warm_x_http_requests ${warm_requests}"
 echo "warm_x_day_load_ms ${warm_load}"
 [[ "$warm_requests" == "0" ]] || fail "warm day view HTTP is ${warm_requests}"
 awk -v n="$warm_load" 'BEGIN { exit !(n + 0 < 2000) }' || fail "warm day view load ms is ${warm_load}"
+warm_log="$(grep 'load_ms ' "$EVIDENCE/server.log" | tail -n 1)"
+echo "warm_server_log ${warm_log}"
+[[ "$warm_log" == *"http_requests 0 neso_http_requests 0"* ]] || fail "warm day view still fetched"
 
 echo "+ npm install --prefix $EVIDENCE playwright@${PLAYWRIGHT_VERSION}"
 npm install --prefix "$EVIDENCE" "playwright@${PLAYWRIGHT_VERSION}"
 echo "+ node $SKILL_DIR/scripts/drive-timeline.mjs $BASE $EVIDENCE $EVIDENCE/node_modules/playwright/index.mjs"
 node "$SKILL_DIR/scripts/drive-timeline.mjs" "$BASE" "$EVIDENCE" "$EVIDENCE/node_modules/playwright/index.mjs"
 grep -Fxq "result pass" "$EVIDENCE/timeline.txt" || fail "timeline drive failed"
+require_line "$EVIDENCE/timeline.txt" "rule3a notApplied"
+require_line "$EVIDENCE/timeline.txt" "day_ahead SCOTEX at 2026-11-18T15:30:00. Day-ahead limit 3350 MW. Day-ahead flow 3087 MW."
+require_line "$EVIDENCE/timeline.txt" "group_value SCOTEX"
+require_line "$EVIDENCE/timeline.txt" "period_value 32"
+require_line "$EVIDENCE/timeline.txt" "unit_change_url /?date=2026-11-18&unit=2__PFLEX002&group=SCOTEX&period=32"
+require_line "$EVIDENCE/timeline.txt" "group_change_url /?date=2026-11-18&unit=2__PFLEX002&group=SSE&period=32"
+require_line "$EVIDENCE/timeline.txt" "period_change_url /?date=2026-11-18&unit=2__PFLEX002&group=SSE&period=31"
+require_line "$EVIDENCE/timeline.txt" "date_change_url /?date=2026-11-19&unit=2__PFLEX002&group=SSE&period=31"
 [[ -s "$EVIDENCE/timeline.png" ]] || fail "timeline screenshot is missing"
 
 echo "+ $SKILL_DIR/scripts/doctor.sh $EVIDENCE"

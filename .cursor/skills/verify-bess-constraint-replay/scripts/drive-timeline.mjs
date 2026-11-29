@@ -33,7 +33,7 @@ try {
 		headless: true,
 		args: ["--no-sandbox", "--disable-dev-shm-usage"],
 	});
-	const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+	const page = await browser.newPage({ viewport: { width: 1280, height: 1100 } });
 	page.setDefaultTimeout(120000);
 
 	await page.goto(`${base}/?date=2026-11-18&unit=E_ARBRB-1`, { waitUntil: "domcontentloaded" });
@@ -51,9 +51,27 @@ try {
 	if (!estimate.includes("GBP")) fail("estimate total has no GBP amount");
 	if (estimate.includes("not priced")) fail("estimate total is not priced");
 
-	const confirmed = (await page.locator("section p").first().innerText()).replace(/\s+/g, " ").trim();
+	const confirmed = (await page.getByText("Confirmed loops 0. Every loop is unconfirmed.").innerText())
+		.replace(/\s+/g, " ")
+		.trim();
 	note(`loops_text ${confirmed}`);
 	if (confirmed !== "Confirmed loops 0. Every loop is unconfirmed.") fail("confirmed loops are not 0");
+
+	const groupValue = await page.locator('input[name="group"]').inputValue();
+	const periodValue = await page.locator('input[name="period"]').inputValue();
+	note(`group_value ${groupValue}`);
+	note(`period_value ${periodValue}`);
+	if (groupValue !== "SCOTEX") fail("group input is not SCOTEX");
+	if (periodValue !== "32") fail("period input is not 32");
+
+	const panel = (await page.locator("section.counterfactual").innerText()).replace(/\s+/g, " ").trim();
+	note(`rule3a_text ${panel}`);
+	if (!panel.includes("notApplied")) fail("rule 3A panel is not notApplied");
+	if (panel.includes("replayed") || panel.includes("Estimate delta")) fail("rule 3A panel prints a pound delta");
+	const dayAhead = "SCOTEX at 2026-11-18T15:30:00. Day-ahead limit 3350 MW. Day-ahead flow 3087 MW.";
+	if (!panel.includes(dayAhead)) fail("day-ahead limit and flow are missing");
+	note(`day_ahead ${dayAhead}`);
+	note("rule3a notApplied");
 
 	const cells = (await page.locator("tr", { hasText: "27575" }).first().locator("td").allTextContents()).map((cell) =>
 		cell.trim(),
@@ -78,11 +96,40 @@ try {
 	]);
 	const afterUnit = new URL(page.url());
 	note(`unit_change_url ${afterUnit.pathname}${afterUnit.search}`);
-	if (afterUnit.searchParams.get("date") !== "2026-11-18" || afterUnit.searchParams.get("unit") !== "2__PFLEX002") {
+	if (
+		afterUnit.searchParams.get("date") !== "2026-11-18" ||
+		afterUnit.searchParams.get("unit") !== "2__PFLEX002" ||
+		afterUnit.searchParams.get("group") !== "SCOTEX" ||
+		afterUnit.searchParams.get("period") !== "32"
+	) {
 		fail("unit change did not follow the URL");
 	}
 	if ((await page.locator("h1").innerText()) !== "2__PFLEX002 on 2026-11-18") {
 		fail("unit change did not render the selected unit");
+	}
+
+	const group = page.locator('input[name="group"]');
+	await group.fill("SSE");
+	await Promise.all([
+		page.waitForURL(/[?&]group=SSE(?:&|$)/),
+		group.dispatchEvent("change"),
+	]);
+	const afterGroup = new URL(page.url());
+	note(`group_change_url ${afterGroup.pathname}${afterGroup.search}`);
+	if (afterGroup.searchParams.get("group") !== "SSE" || afterGroup.searchParams.get("unit") !== "2__PFLEX002") {
+		fail("group change did not follow the URL");
+	}
+
+	const period = page.locator('input[name="period"]');
+	await period.fill("31");
+	await Promise.all([
+		page.waitForURL(/[?&]period=31(?:&|$)/),
+		period.dispatchEvent("change"),
+	]);
+	const afterPeriod = new URL(page.url());
+	note(`period_change_url ${afterPeriod.pathname}${afterPeriod.search}`);
+	if (afterPeriod.searchParams.get("period") !== "31" || afterPeriod.searchParams.get("group") !== "SSE") {
+		fail("period change did not follow the URL");
 	}
 
 	await Promise.all([
