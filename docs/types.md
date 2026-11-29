@@ -179,7 +179,7 @@ type LoopFinding =
 	  };
 ```
 
-A confirmed loop is a system bid, then a positive FPN change submitted after that bid, then a further system bid. `pnWithoutFurtherAction` is the extra PN that NESO does not cost. `unconfirmed` is the public-data result. It is not a loop.
+A confirmed loop is a system bid, then a positive FPN change submitted after that bid, then a further system bid. `pnWithoutFurtherAction` is the extra PN that NESO does not cost. `unconfirmed` is a repeated system bid-down whose public PN has no submission time. Price that finding with `priceSystemBid`. The result kind is `systemBidCostEstimate`. `attributeLoopCost` does not accept it.
 
 ## Cost estimates
 
