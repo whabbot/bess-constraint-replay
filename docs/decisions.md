@@ -188,3 +188,16 @@ A later unauthenticated check found no `FPN` dataset. `prefix=data/FPN/` listed 
 Who decided. Pending Wail.
 
 Wail-pending. Say if a MEL `notificationTime` should stand in for the PN submission time. This entry leaves that as a different dataset. Say if you want an IRIS account anyway. The archive body is the message a live client would have stored.
+
+## 2026-11-29 MVP loops are unconfirmed estimates
+
+Decision. MVP loops are unconfirmed estimates from repeated system bid-downs; confirmed loops wait on IRIS capture; decided by Wail 2026-11-29.
+
+Options considered.
+
+- Build the MVP on repeated system bid-downs. Every loop is unconfirmed. Every cost is an estimate.
+- Wait for Elexon IRIS timestamps before any loop or cost code.
+
+Evidence. The PN timestamp spike merged in pull request 4 from branch `cursor/pn-timestamp-spike-e85f`. It found no open source that times physical-notification changes. Wail will register for Elexon IRIS to capture timestamps going forward. That capture is a later pull request.
+
+Who decided. Wail, 2026-11-29.
