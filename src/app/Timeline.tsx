@@ -63,7 +63,7 @@ export function Timeline(props: { readonly model: DayScreen }): ReactElement {
 			{model.unpricedBids > 0 ? (
 				<p>{model.unpricedBids} system bids are not priced and are left out of this estimate.</p>
 			) : null}
-			{model.unitId !== null ? (
+			{model.unavailable === "none" && model.unitId !== null ? (
 				<section>
 					<h1>
 						{model.unitId} on {model.date}

@@ -87,7 +87,14 @@ export function buildDayScreen(input: {
 }): DayScreen {
 	const proxies = proxyOptions(input.proxies);
 	if (input.date !== input.fixture.day.date) {
-		return { date: input.date, unitId: null, proxies: [], unavailable: "unknownDate", ...emptyRows };
+		const selected = input.proxies.find((proxy) => proxy.unit.elexonId === input.unitId);
+		return {
+			date: input.date,
+			unitId: selected?.unit.elexonId ?? null,
+			proxies,
+			unavailable: "unknownDate",
+			...emptyRows,
+		};
 	}
 	const selected = input.proxies.find((proxy) => proxy.unit.elexonId === input.unitId);
 	if (selected === undefined) {

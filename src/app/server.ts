@@ -51,17 +51,14 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
 		return;
 	}
 	const fixture = parseVolumeFixture(await readJson(FIXTURE_PATH));
-	const proxies =
-		date === fixture.day.date
-			? proxiesFromBodies({
-					day: fixture.day.date,
-					reference: await readJson(`${PROXY_DIR}reference.json`),
-					mdo: [await readJson(`${PROXY_DIR}mdo.json`)],
-					mdb: [await readJson(`${PROXY_DIR}mdb.json`)],
-					boalf: await readJson(`${PROXY_DIR}boalf.json`),
-				})
-			: [];
-	const offered = proxies.some((proxy) => proxy.unit.elexonId === unitId);
+	const proxies = proxiesFromBodies({
+		day: fixture.day.date,
+		reference: await readJson(`${PROXY_DIR}reference.json`),
+		mdo: [await readJson(`${PROXY_DIR}mdo.json`)],
+		mdb: [await readJson(`${PROXY_DIR}mdb.json`)],
+		boalf: await readJson(`${PROXY_DIR}boalf.json`),
+	});
+	const offered = date === fixture.day.date && proxies.some((proxy) => proxy.unit.elexonId === unitId);
 	const quotes = offered
 		? await loadQuotes({ date, unitId, periods: periodsFor(fixture, unitId) })
 		: { quotes: [], httpRequests: 0 };
