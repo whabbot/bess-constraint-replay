@@ -5,10 +5,12 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { constraintGroupName, periodIndex } from "../domain.ts";
 import { proxiesFromBodies } from "../elexon.ts";
 import { parseVolumeFixture, type VolumeFixture } from "../fixture.ts";
 import { systemBidsFromVolumes } from "../loops.ts";
 import { buildDayScreen } from "./day.ts";
+import { loadDayAhead, periodStartAt, selectDayAhead } from "./neso.ts";
 import { loadQuotes } from "./prices.ts";
 import { Timeline } from "./Timeline.tsx";
 
@@ -45,9 +47,17 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
 	const started = performance.now();
 	const date = queryValue(req, "date", "2026-11-18");
 	const unitId = queryValue(req, "unit", "E_ARBRB-1");
+	const groupText = queryValue(req, "group", "SCOTEX");
+	const periodText = queryValue(req, "period", "32");
 	if (!DATE.test(date)) {
 		res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
 		res.end("bad settlement date");
+		return;
+	}
+	const periodNumber = Number(periodText);
+	if (!Number.isSafeInteger(periodNumber) || periodNumber < 1 || periodNumber > 48) {
+		res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+		res.end("bad settlement period");
 		return;
 	}
 	const fixture = parseVolumeFixture(await readJson(FIXTURE_PATH));
@@ -62,18 +72,28 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
 	const quotes = offered
 		? await loadQuotes({ date, unitId, periods: periodsFor(fixture, unitId) })
 		: { quotes: [], httpRequests: 0 };
+	const group = constraintGroupName(groupText);
+	const period = periodIndex(periodNumber);
+	const neso = await loadDayAhead(date);
+	const dayAhead = selectDayAhead(neso.rows, group, periodStartAt(date, periodNumber));
 	const model = buildDayScreen({
 		fixture,
 		proxies,
 		date,
 		unitId,
 		quotes: quotes.quotes,
+		group,
+		period,
+		marked: [],
+		dayAhead,
 	});
 	const css = await readFile(CSS_PATH, "utf8");
 	const body = renderToStaticMarkup(createElement(Timeline, { model }));
 	const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Constraint replay ${model.date}</title><style>${css}</style></head><body>${body}</body></html>`;
 	const loadMs = performance.now() - started;
-	console.log(`load_ms ${loadMs.toFixed(3)} http_requests ${quotes.httpRequests} date ${date} unit ${unitId}`);
+	console.log(
+		`load_ms ${loadMs.toFixed(3)} http_requests ${quotes.httpRequests} neso_http_requests ${neso.httpRequests} date ${date} unit ${unitId} group ${group} period ${periodNumber}`,
+	);
 	res.writeHead(200, {
 		"Content-Type": "text/html; charset=utf-8",
 		"Cache-Control": "no-store",

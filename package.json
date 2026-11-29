@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node --import tsx src/app/server.ts",
-    "test": "node --import tsx --test src/app/timeline.test.tsx"
+    "test": "node --import tsx --test src/app/timeline.test.tsx src/rule3a.test.ts src/app/counterfactual.test.tsx"
   },
   "dependencies": {
     "react": "^19.2.0",

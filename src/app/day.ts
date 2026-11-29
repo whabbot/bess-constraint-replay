@@ -1,19 +1,26 @@
 import { priceSystemBid } from "../cost.ts";
 import {
 	type AcceptanceId,
+	type ConstraintGroupName,
 	type ConstraintUnitProxy,
+	type Counterfactual3A,
+	type DayAheadConstraintHalfHour,
 	type ElexonBmUnitId,
 	type GbpEstimate,
 	type GbpPerMwh,
+	type MarkedMembership,
 	type NonNegativeMwh,
 	type NonPositiveMwh,
 	type PeriodIndex,
 	type SignedMwh,
+	constraintGroupName,
 	gbpEstimate,
+	periodIndex,
 	signedMwh,
 } from "../domain.ts";
 import type { VolumeFixture } from "../fixture.ts";
 import { detectLoops, systemBidsFromVolumes } from "../loops.ts";
+import { replay3A } from "../rule3a.ts";
 import { settleBidVolume } from "../volume.ts";
 
 export type BidQuote = {
@@ -52,6 +59,10 @@ export type DayScreen = {
 	readonly pricedBids: number;
 	readonly unpricedBids: number;
 	readonly unavailable: "none" | "unknownDate" | "notAProxy";
+	readonly group: ConstraintGroupName;
+	readonly period: PeriodIndex;
+	readonly rule3a: Counterfactual3A;
+	readonly dayAhead: DayAheadConstraintHalfHour | null;
 };
 
 const emptyRows = {
@@ -84,7 +95,28 @@ export function buildDayScreen(input: {
 	readonly date: string;
 	readonly unitId: string;
 	readonly quotes: readonly BidQuote[];
+	readonly group?: ConstraintGroupName;
+	readonly period?: PeriodIndex;
+	readonly marked?: readonly MarkedMembership[];
+	readonly dayAhead?: DayAheadConstraintHalfHour | null;
 }): DayScreen {
+	const group = input.group ?? constraintGroupName("SCOTEX");
+	const period = input.period ?? periodIndex(32);
+	const marked = input.marked ?? [];
+	const dayAhead = input.dayAhead ?? null;
+	const bidsForRule =
+		input.date === input.fixture.day.date
+			? input.fixture.units.flatMap((unit) =>
+					systemBidsFromVolumes({
+						day: input.fixture.day,
+						unit: unit.elexonId,
+						acceptances: unit.acceptances,
+						published: unit.published,
+					}),
+				)
+			: [];
+	const rule3a = replay3A({ rule: { kind: "3A" }, group, marked, bids: bidsForRule });
+	const counterfactual = { group, period, rule3a, dayAhead };
 	const proxies = proxyOptions(input.proxies);
 	if (input.date !== input.fixture.day.date) {
 		const selected = input.proxies.find((proxy) => proxy.unit.elexonId === input.unitId);
@@ -94,15 +126,30 @@ export function buildDayScreen(input: {
 			proxies,
 			unavailable: "unknownDate",
 			...emptyRows,
+			...counterfactual,
 		};
 	}
 	const selected = input.proxies.find((proxy) => proxy.unit.elexonId === input.unitId);
 	if (selected === undefined) {
-		return { date: input.date, unitId: null, proxies, unavailable: "notAProxy", ...emptyRows };
+		return {
+			date: input.date,
+			unitId: null,
+			proxies,
+			unavailable: "notAProxy",
+			...emptyRows,
+			...counterfactual,
+		};
 	}
 	const unit = input.fixture.units.find((row) => row.elexonId === selected.unit.elexonId);
 	if (unit === undefined) {
-		return { date: input.date, unitId: selected.unit.elexonId, proxies, unavailable: "none", ...emptyRows };
+		return {
+			date: input.date,
+			unitId: selected.unit.elexonId,
+			proxies,
+			unavailable: "none",
+			...emptyRows,
+			...counterfactual,
+		};
 	}
 	const bids = systemBidsFromVolumes({
 		day: input.fixture.day,
@@ -184,5 +231,6 @@ export function buildDayScreen(input: {
 		pricedBids,
 		unpricedBids,
 		unavailable: "none",
+		...counterfactual,
 	};
 }
