@@ -201,3 +201,19 @@ Options considered.
 Evidence. The PN timestamp spike merged in pull request 4 from branch `cursor/pn-timestamp-spike-e85f`. It found no open source that times physical-notification changes. Wail will register for Elexon IRIS to capture timestamps going forward. That capture is a later pull request.
 
 Who decided. Wail, 2026-11-29.
+
+## 2026-11-29 Unconfirmed loops use the system-bid estimate
+
+Decision. An MVP loop is a repeated system bid-down. Public PN data has no submission time, so the finding is `unconfirmed`. `priceSystemBid` prices it, and the result kind stays `systemBidCostEstimate`. `attributeLoopCost` still accepts only `kind: "confirmed"`. A confirmed loop waits until IRIS captures a PN submission time.
+
+Options considered.
+
+- A new cost kind for an unconfirmed loop. The plan's live check requires the label `systemBidCostEstimate`, so this lost.
+- A `further` field on the `unconfirmed` variant. The existing variant already carries the earlier bid. The later bid is the detection rule.
+- Passing an `unconfirmed` finding to `attributeLoopCost`. The contract forbids that call.
+
+Repeated means two `SystemBid` values for the same unit where the later value has a greater `acceptedAt`, or the same `acceptedAt` and a greater acceptance id. The finding is the earlier bid. The caller passes one settlement day's bids, and that day is the window. The spike's 3 hour, 6 hour, and 12 hour pair counts stay measurements.
+
+The appendix cost is an estimate. The bid component is the sum of bid price times signed pair volume. Replacement is the half-hour megawatt-hour-weighted average accepted offer price times the magnitude of `SystemBid.volumeMwh`. Net is those two sums. No priced accepted-offer volume returns `missingOfferPrice`.
+
+Who decided. Wail, 2026-11-29, required unconfirmed estimates and the IRIS wait. The agent kept the function signatures and chose the same-day order above.
