@@ -98,6 +98,27 @@ describe("timeline view", () => {
 		assert.doesNotMatch(html, /<button/);
 	});
 
+	it("keeps the URL unit selected when the date is outside the fixture", () => {
+		const model = buildDayScreen({
+			fixture,
+			proxies,
+			date: "2026-11-10",
+			unitId: "2__PFLEX002",
+			quotes: [],
+		});
+		assert.equal(model.unavailable, "unknownDate");
+		assert.equal(model.rows.length, 0);
+		const html = renderToStaticMarkup(createElement(Timeline, { model }));
+		const date = html.match(/<input[^>]*name="date"[^>]*>/)?.[0];
+		assert.ok(date);
+		assert.match(date, /value="2026-11-10"/);
+		const option = html.match(/<option[^>]*value="2__PFLEX002"[^>]*>/)?.[0];
+		assert.ok(option);
+		assert.match(option, /selected/);
+		assert.match(html, /not in the open fixture/);
+		assert.doesNotMatch(html, /<h1/);
+	});
+
 	it("does not offer a unit outside the proxy set", () => {
 		const model = buildDayScreen({
 			fixture,
