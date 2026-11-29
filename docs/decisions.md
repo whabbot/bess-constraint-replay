@@ -163,3 +163,28 @@ Left as already decided.
 Evidence. The sketch was read from the arena output after it landed. `docs/types.md` is unchanged by this read.
 
 Who decided. The agent. Wail still reviews the contract before implementation.
+
+## 2026-11-29 Open PN revision times
+
+Decision. Every soFlag bid-down in this spike stays `still_untimeable`. The public IRIS archive publishes one PN file per half-hour, and the row has no submission time. A PN change cannot be ordered against the acceptance. Confirmed loops stay blocked.
+
+Options considered.
+
+- Live IRIS over AMQP. The page at https://bmrs.elexon.co.uk/iris says create an Insights Solution account, request client credentials, then enter them in a message client. The BSC page says those credentials are a queue name, a client ID, and a client secret. The client README says the secret expires after 2 years, and the page says to save it because it is shown once. The same sources name service bus namespace `elexon-insights-iris` and tenant ID `4203b7a0-7773-4de5-b830-8b263a20426e`. They do not ask for an API key, a Service Bus connection string, or a client certificate. This run did not register. Queue messages have a time-to-live of 3 days, and inactive queues are deleted after 60 days. A client opened on 2026-11-29 cannot pull 16, 18, or 22 November from the queue. An unauthenticated GET of `https://elexon-insights-iris.servicebus.windows.net/$Resources/Queues` returned 401.
+- The IRIS archive at `https://archive.data.elexon.co.uk/iris-archive`. The archive note says it keeps a carbon copy of every JSON message sent to IRIS, and that reading it needs no authentication. The spike listed PN blobs with an anonymous GET. Each response was HTTP 200. `UploadTime` is the time the file was uploaded. The PN JSON keys are `dataset`, `settlementDate`, `settlementPeriod`, `timeFrom`, `timeTo`, `levelFrom`, `levelTo`, `nationalGridBmUnit`, and `bmUnit`.
+- The Insights `datasets/PN` API. It returns those same keys. That is why `PublicPn` has no `submittedAt`.
+- One QPN blob and one BOD blob from the archive for 2026-11-18 12:00Z to 13:00Z. QPN uses the PN keys. BOD adds `bid`, `offer`, and `pairId`. Neither has a notification time.
+- MELS and MILS from `datasets/MELS/stream` and `datasets/MILS/stream`. Both rows carry `notificationTime` and `notificationSequence`. Five bid-downs for `2__PFLEX002` on 2026-11-18, acceptances 16515, 16516, 16517, 16518, and 16519, have MEL notices at 2026-11-18T17:25:21Z and 2026-11-18T17:25:22Z inside the next 3 hours. That orders a MEL submission. It leaves the PN class `still_untimeable`. MILS notices in those windows were 0.
+- NESO package `obp-non-bm-physical-notifications`, resource `dfe1d229-e973-43c6-b5eb-c28ad59d7136`. The sample row fields are `_id`, `Data`, `Unit ID`, `Time From`, `Level From`, `Time To`, and `Level To`. There is no notification time. National Grid ids `AG-HAB01P`, `AG-PFLX02`, and `ARBRB-1` match 0 rows.
+
+Evidence. `node --experimental-strip-types scratch/spike/ts/pn-time.ts` on 2026-11-29. Exit 0. Elapsed 35.1s. HTTP requests 348. Stdout is `scratch/spike/output/pn-time.txt`.
+
+The run covers 2026-11-16, 2026-11-18, and 2026-11-22 for `2__PFLEX002`, `E_ARBRB-1`, and `V__PHABI010`. PN blobs 168. Filename slots 168. Slots with two files 0. `UploadTime` minus the filename stamp is 29 to 412 seconds. The 412 second gap is a late single file, because no slot has a second file. Files that cover two settlement periods: 0. PN keys that look like a submission time: none.
+
+soFlag acceptances 82. Of those, 80 sit below the published PN. `class_confirmed_loop` 0. `class_not_a_loop` 0. `class_still_untimeable` 80. The verdict line is `fail`. Acceptance `E_ARBRB-1` 27575 at 2026-11-18T15:28:00Z is one of those 80. Its next PN file is `data/PN/PN_202611181530_57830.json`, uploaded 2026-11-18T15:30:51Z, and that period has no earlier blob.
+
+A later unauthenticated check found no `FPN` dataset. `prefix=data/FPN/` listed no blobs. On 15 November the archive listed 48 PN names, sequences 57655 through 57702, with no gaps. The 1 November 00:00 name is sequence 56983 and the 29 November 00:01 name is sequence 58327. That spacing is 48 steps a day between those endpoints. There is still one PN blob per half hour, and the JSON still has no submission field.
+
+Who decided. Pending Wail.
+
+Wail-pending. Say if a MEL `notificationTime` should stand in for the PN submission time. This entry leaves that as a different dataset. Say if you want an IRIS account anyway. The archive body is the message a live client would have stored.

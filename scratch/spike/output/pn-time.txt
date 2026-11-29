@@ -1,0 +1,908 @@
+spike pn-time
+language typescript
+throwaway yes
+command node --experimental-strip-types scratch/spike/ts/pn-time.ts
+dates 2026-11-16 2026-11-18 2026-11-22
+units 2__PFLEX002 E_ARBRB-1 V__PHABI010
+started_utc 2026-11-29T17:03:30.426Z
+question order a PN change publish time against a soFlag bid acceptance time
+pass_rule at least one soFlag bid-down whose class is confirmed_loop or not_a_loop
+fail_rule every soFlag bid-down is still_untimeable, or there is no bid-down
+class_rule confirmed_loop and not_a_loop require two PN blobs for one settlement period
+upload_time_rule a single blob UploadTime is the batch publish of that period, not a revision
+iris_pn_list 2026-11-16T00:00:00Z 2026-11-17T04:00:00Z blobs 56 http 200
+iris_pn_list 2026-11-18T00:00:00Z 2026-11-19T04:00:00Z blobs 56 http 200
+iris_pn_list 2026-11-22T00:00:00Z 2026-11-23T04:00:00Z blobs 56 http 200
+pn_blobs 168
+pn_filename_slots 168
+pn_filename_slots_with_two_files 0
+upload_minus_filename_s min 29 max 412 n 168
+pn_row_keys bmUnit dataset levelFrom levelTo nationalGridBmUnit settlementDate settlementPeriod timeFrom timeTo
+pn_files_covering_two_periods 0
+pn_rows_for_units 627
+pn_submission_like_keys none
+qpn_row_keys bmUnit dataset levelFrom levelTo nationalGridBmUnit settlementDate settlementPeriod timeFrom timeTo
+bod_row_keys bid bmUnit dataset levelFrom levelTo nationalGridBmUnit offer pairId settlementDate settlementPeriod timeFrom timeTo
+boalf 2026-11-16 2__PFLEX002 so_acceptances 8
+boalf 2026-11-16 E_ARBRB-1 so_acceptances 3
+boalf 2026-11-16 V__PHABI010 so_acceptances 6
+boalf 2026-11-18 2__PFLEX002 so_acceptances 27
+boalf 2026-11-18 E_ARBRB-1 so_acceptances 18
+boalf 2026-11-18 V__PHABI010 so_acceptances 19
+boalf 2026-11-22 2__PFLEX002 so_acceptances 0
+boalf 2026-11-22 E_ARBRB-1 so_acceptances 1
+boalf 2026-11-22 V__PHABI010 so_acceptances 0
+so_acceptances 82
+so_acceptances_below_published_pn 80
+so_acceptances_not_below_published_pn 2
+mel_mil_note notificationTime is on MELS and MILS. It is not a PN field. It does not change the PN class.
+mels_row_keys bmUnit dataset levelFrom levelTo nationalGridBmUnit notificationSequence notificationTime settlementDate settlementPeriod timeFrom timeTo
+mils_row_keys bmUnit dataset levelFrom levelTo nationalGridBmUnit notificationSequence notificationTime settlementDate settlementPeriod timeFrom timeTo
+mels_rows 500
+mils_rows 498
+acceptance 2__PFLEX002 16447 accepted 2026-11-16T00:51:00Z segments 3
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611160100_57705.json upload 2026-11-16T01:00:32Z sp 5 levels 5-5
+pn_snapshot blob data/PN/PN_202611160130_57706.json upload 2026-11-16T01:30:42Z sp 6 levels 5-5
+pn_snapshot blob data/PN/PN_202611160200_57707.json upload 2026-11-16T02:00:46Z sp 7 levels -20--20
+pn_snapshot blob data/PN/PN_202611160230_57708.json upload 2026-11-16T02:30:58Z sp 8 levels -25--25
+pn_snapshot blob data/PN/PN_202611160300_57709.json upload 2026-11-16T03:00:44Z sp 9 levels -25--25
+pn_snapshot blob data/PN/PN_202611160330_57710.json upload 2026-11-16T03:30:51Z sp 10 levels -10--10
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3870 accepted 2026-11-16T01:36:00Z segments 3
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611160200_57707.json upload 2026-11-16T02:00:46Z sp 7 levels 0-0
+pn_snapshot blob data/PN/PN_202611160230_57708.json upload 2026-11-16T02:30:58Z sp 8 levels 0-0
+pn_snapshot blob data/PN/PN_202611160300_57709.json upload 2026-11-16T03:00:44Z sp 9 levels 0-0
+pn_snapshot blob data/PN/PN_202611160330_57710.json upload 2026-11-16T03:30:51Z sp 10 levels 0-0
+pn_snapshot blob data/PN/PN_202611160400_57711.json upload 2026-11-16T04:00:46Z sp 11 levels 0-0
+pn_snapshot blob data/PN/PN_202611160431_57712.json upload 2026-11-16T04:31:52Z sp 12 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27548 accepted 2026-11-16T01:37:00Z segments 1
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611160200_57707.json upload 2026-11-16T02:00:46Z sp 7 levels 0-8,8-8
+pn_snapshot blob data/PN/PN_202611160230_57708.json upload 2026-11-16T02:30:58Z sp 8 levels 8-0,0-0
+pn_snapshot blob data/PN/PN_202611160300_57709.json upload 2026-11-16T03:00:44Z sp 9 levels 0-9,9-9
+pn_snapshot blob data/PN/PN_202611160330_57710.json upload 2026-11-16T03:30:51Z sp 10 levels 9-0,0-0
+pn_snapshot blob data/PN/PN_202611160400_57711.json upload 2026-11-16T04:00:46Z sp 11 levels 0-0
+pn_snapshot blob data/PN/PN_202611160431_57712.json upload 2026-11-16T04:31:52Z sp 12 levels 0--1,-1--1
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27553 accepted 2026-11-16T02:39:00Z segments 1
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611160300_57709.json upload 2026-11-16T03:00:44Z sp 9 levels 0-9,9-9
+pn_snapshot blob data/PN/PN_202611160330_57710.json upload 2026-11-16T03:30:51Z sp 10 levels 9-0,0-0
+pn_snapshot blob data/PN/PN_202611160400_57711.json upload 2026-11-16T04:00:46Z sp 11 levels 0-0
+pn_snapshot blob data/PN/PN_202611160431_57712.json upload 2026-11-16T04:31:52Z sp 12 levels 0--1,-1--1
+pn_snapshot blob data/PN/PN_202611160500_57713.json upload 2026-11-16T05:00:44Z sp 13 levels -1-0,0-0
+pn_snapshot blob data/PN/PN_202611160530_57714.json upload 2026-11-16T05:30:56Z sp 14 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16451 accepted 2026-11-16T02:43:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611160300_57709.json upload 2026-11-16T03:00:44Z sp 9 levels -25--25
+pn_snapshot blob data/PN/PN_202611160330_57710.json upload 2026-11-16T03:30:51Z sp 10 levels -10--10
+pn_snapshot blob data/PN/PN_202611160400_57711.json upload 2026-11-16T04:00:46Z sp 11 levels 1-1
+pn_snapshot blob data/PN/PN_202611160431_57712.json upload 2026-11-16T04:31:52Z sp 12 levels -25--25
+pn_snapshot blob data/PN/PN_202611160500_57713.json upload 2026-11-16T05:00:44Z sp 13 levels 0-0
+pn_snapshot blob data/PN/PN_202611160530_57714.json upload 2026-11-16T05:30:56Z sp 14 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3884 accepted 2026-11-16T20:56:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611162100_57745.json upload 2026-11-16T21:00:45Z sp 45 levels 0-45,45-45,45-0
+pn_snapshot blob data/PN/PN_202611162130_57746.json upload 2026-11-16T21:30:48Z sp 46 levels 0-30,30-30,30-0
+pn_snapshot blob data/PN/PN_202611162200_57747.json upload 2026-11-16T22:00:40Z sp 47 levels 0-0
+pn_snapshot blob data/PN/PN_202611162230_57748.json upload 2026-11-16T22:30:47Z sp 48 levels 0-0
+pn_snapshot blob data/PN/PN_202611162300_57749.json upload 2026-11-16T23:00:56Z sp 1 levels 0-0
+pn_snapshot blob data/PN/PN_202611162331_57750.json upload 2026-11-16T23:31:57Z sp 2 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3885 accepted 2026-11-16T21:14:00Z segments 1
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611162130_57746.json upload 2026-11-16T21:30:48Z sp 46 levels 0-30,30-30,30-0
+pn_snapshot blob data/PN/PN_202611162200_57747.json upload 2026-11-16T22:00:40Z sp 47 levels 0-0
+pn_snapshot blob data/PN/PN_202611162230_57748.json upload 2026-11-16T22:30:47Z sp 48 levels 0-0
+pn_snapshot blob data/PN/PN_202611162300_57749.json upload 2026-11-16T23:00:56Z sp 1 levels 0-0
+pn_snapshot blob data/PN/PN_202611162331_57750.json upload 2026-11-16T23:31:57Z sp 2 levels 0-0
+pn_snapshot blob data/PN/PN_202611170000_57751.json upload 2026-11-17T00:00:33Z sp 3 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16472 accepted 2026-11-16T21:17:00Z segments 3
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611162130_57746.json upload 2026-11-16T21:30:48Z sp 46 levels 5-5
+pn_snapshot blob data/PN/PN_202611162200_57747.json upload 2026-11-16T22:00:40Z sp 47 levels 9-9
+pn_snapshot blob data/PN/PN_202611162230_57748.json upload 2026-11-16T22:30:47Z sp 48 levels 9-9
+pn_snapshot blob data/PN/PN_202611162300_57749.json upload 2026-11-16T23:00:56Z sp 1 levels 9-9
+pn_snapshot blob data/PN/PN_202611162331_57750.json upload 2026-11-16T23:31:57Z sp 2 levels 9-9
+pn_snapshot blob data/PN/PN_202611170000_57751.json upload 2026-11-17T00:00:33Z sp 3 levels 9-9
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16473 accepted 2026-11-16T21:45:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611162200_57747.json upload 2026-11-16T22:00:40Z sp 47 levels 9-9
+pn_snapshot blob data/PN/PN_202611162230_57748.json upload 2026-11-16T22:30:47Z sp 48 levels 9-9
+pn_snapshot blob data/PN/PN_202611162300_57749.json upload 2026-11-16T23:00:56Z sp 1 levels 9-9
+pn_snapshot blob data/PN/PN_202611162331_57750.json upload 2026-11-16T23:31:57Z sp 2 levels 9-9
+pn_snapshot blob data/PN/PN_202611170000_57751.json upload 2026-11-17T00:00:33Z sp 3 levels 9-9
+pn_snapshot blob data/PN/PN_202611170030_57752.json upload 2026-11-17T00:30:44Z sp 4 levels 9-9
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3886 accepted 2026-11-16T21:48:00Z segments 1
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611162200_57747.json upload 2026-11-16T22:00:40Z sp 47 levels 0-0
+pn_snapshot blob data/PN/PN_202611162230_57748.json upload 2026-11-16T22:30:47Z sp 48 levels 0-0
+pn_snapshot blob data/PN/PN_202611162300_57749.json upload 2026-11-16T23:00:56Z sp 1 levels 0-0
+pn_snapshot blob data/PN/PN_202611162331_57750.json upload 2026-11-16T23:31:57Z sp 2 levels 0-0
+pn_snapshot blob data/PN/PN_202611170000_57751.json upload 2026-11-17T00:00:33Z sp 3 levels 0-0
+pn_snapshot blob data/PN/PN_202611170030_57752.json upload 2026-11-17T00:30:44Z sp 4 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16474 accepted 2026-11-16T22:14:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611162230_57748.json upload 2026-11-16T22:30:47Z sp 48 levels 9-9
+pn_snapshot blob data/PN/PN_202611162300_57749.json upload 2026-11-16T23:00:56Z sp 1 levels 9-9
+pn_snapshot blob data/PN/PN_202611162331_57750.json upload 2026-11-16T23:31:57Z sp 2 levels 9-9
+pn_snapshot blob data/PN/PN_202611170000_57751.json upload 2026-11-17T00:00:33Z sp 3 levels 9-9
+pn_snapshot blob data/PN/PN_202611170030_57752.json upload 2026-11-17T00:30:44Z sp 4 levels 9-9
+pn_snapshot blob data/PN/PN_202611170100_57753.json upload 2026-11-17T01:00:58Z sp 5 levels 9-9
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3887 accepted 2026-11-16T22:21:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611162230_57748.json upload 2026-11-16T22:30:47Z sp 48 levels 0-0
+pn_snapshot blob data/PN/PN_202611162300_57749.json upload 2026-11-16T23:00:56Z sp 1 levels 0-0
+pn_snapshot blob data/PN/PN_202611162331_57750.json upload 2026-11-16T23:31:57Z sp 2 levels 0-0
+pn_snapshot blob data/PN/PN_202611170000_57751.json upload 2026-11-17T00:00:33Z sp 3 levels 0-0
+pn_snapshot blob data/PN/PN_202611170030_57752.json upload 2026-11-17T00:30:44Z sp 4 levels 0-0
+pn_snapshot blob data/PN/PN_202611170100_57753.json upload 2026-11-17T01:00:58Z sp 5 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16475 accepted 2026-11-16T22:39:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611162300_57749.json upload 2026-11-16T23:00:56Z sp 1 levels 9-9
+pn_snapshot blob data/PN/PN_202611162331_57750.json upload 2026-11-16T23:31:57Z sp 2 levels 9-9
+pn_snapshot blob data/PN/PN_202611170000_57751.json upload 2026-11-17T00:00:33Z sp 3 levels 9-9
+pn_snapshot blob data/PN/PN_202611170030_57752.json upload 2026-11-17T00:30:44Z sp 4 levels 9-9
+pn_snapshot blob data/PN/PN_202611170100_57753.json upload 2026-11-17T01:00:58Z sp 5 levels 9-9
+pn_snapshot blob data/PN/PN_202611170130_57754.json upload 2026-11-17T01:30:41Z sp 6 levels 9-9
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3888 accepted 2026-11-16T22:45:00Z segments 1
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611162300_57749.json upload 2026-11-16T23:00:56Z sp 1 levels 0-0
+pn_snapshot blob data/PN/PN_202611162331_57750.json upload 2026-11-16T23:31:57Z sp 2 levels 0-0
+pn_snapshot blob data/PN/PN_202611170000_57751.json upload 2026-11-17T00:00:33Z sp 3 levels 0-0
+pn_snapshot blob data/PN/PN_202611170030_57752.json upload 2026-11-17T00:30:44Z sp 4 levels 0-0
+pn_snapshot blob data/PN/PN_202611170100_57753.json upload 2026-11-17T01:00:58Z sp 5 levels 0-0
+pn_snapshot blob data/PN/PN_202611170130_57754.json upload 2026-11-17T01:30:41Z sp 6 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16476 accepted 2026-11-16T22:51:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611162300_57749.json upload 2026-11-16T23:00:56Z sp 1 levels 9-9
+pn_snapshot blob data/PN/PN_202611162331_57750.json upload 2026-11-16T23:31:57Z sp 2 levels 9-9
+pn_snapshot blob data/PN/PN_202611170000_57751.json upload 2026-11-17T00:00:33Z sp 3 levels 9-9
+pn_snapshot blob data/PN/PN_202611170030_57752.json upload 2026-11-17T00:30:44Z sp 4 levels 9-9
+pn_snapshot blob data/PN/PN_202611170100_57753.json upload 2026-11-17T01:00:58Z sp 5 levels 9-9
+pn_snapshot blob data/PN/PN_202611170130_57754.json upload 2026-11-17T01:30:41Z sp 6 levels 9-9
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16477 accepted 2026-11-16T23:36:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611170000_57751.json upload 2026-11-17T00:00:33Z sp 3 levels 9-9
+pn_snapshot blob data/PN/PN_202611170030_57752.json upload 2026-11-17T00:30:44Z sp 4 levels 9-9
+pn_snapshot blob data/PN/PN_202611170100_57753.json upload 2026-11-17T01:00:58Z sp 5 levels 9-9
+pn_snapshot blob data/PN/PN_202611170130_57754.json upload 2026-11-17T01:30:41Z sp 6 levels 9-9
+pn_snapshot blob data/PN/PN_202611170201_57755.json upload 2026-11-17T02:01:41Z sp 7 levels 0-0
+pn_snapshot blob data/PN/PN_202611170231_57756.json upload 2026-11-17T02:31:40Z sp 8 levels -25--25
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16507 accepted 2026-11-18T00:40:00Z segments 3
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611180100_57801.json upload 2026-11-18T01:00:49Z sp 5 levels 10-10
+pn_snapshot blob data/PN/PN_202611180131_57802.json upload 2026-11-18T01:31:48Z sp 6 levels 10-10
+pn_snapshot blob data/PN/PN_202611180200_57803.json upload 2026-11-18T02:00:31Z sp 7 levels 15-15
+pn_snapshot blob data/PN/PN_202611180230_57804.json upload 2026-11-18T02:30:46Z sp 8 levels 25-25
+pn_snapshot blob data/PN/PN_202611180300_57805.json upload 2026-11-18T03:00:48Z sp 9 levels 25-25
+pn_snapshot blob data/PN/PN_202611180330_57806.json upload 2026-11-18T03:30:45Z sp 10 levels 15-15
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16508 accepted 2026-11-18T00:59:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611180100_57801.json upload 2026-11-18T01:00:49Z sp 5 levels 10-10
+pn_snapshot blob data/PN/PN_202611180131_57802.json upload 2026-11-18T01:31:48Z sp 6 levels 10-10
+pn_snapshot blob data/PN/PN_202611180200_57803.json upload 2026-11-18T02:00:31Z sp 7 levels 15-15
+pn_snapshot blob data/PN/PN_202611180230_57804.json upload 2026-11-18T02:30:46Z sp 8 levels 25-25
+pn_snapshot blob data/PN/PN_202611180300_57805.json upload 2026-11-18T03:00:48Z sp 9 levels 25-25
+pn_snapshot blob data/PN/PN_202611180330_57806.json upload 2026-11-18T03:30:45Z sp 10 levels 15-15
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16509 accepted 2026-11-18T01:32:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611180200_57803.json upload 2026-11-18T02:00:31Z sp 7 levels 15-15
+pn_snapshot blob data/PN/PN_202611180230_57804.json upload 2026-11-18T02:30:46Z sp 8 levels 25-25
+pn_snapshot blob data/PN/PN_202611180300_57805.json upload 2026-11-18T03:00:48Z sp 9 levels 25-25
+pn_snapshot blob data/PN/PN_202611180330_57806.json upload 2026-11-18T03:30:45Z sp 10 levels 15-15
+pn_snapshot blob data/PN/PN_202611180400_57807.json upload 2026-11-18T04:00:36Z sp 11 levels -25--25
+pn_snapshot blob data/PN/PN_202611180430_57808.json upload 2026-11-18T04:30:49Z sp 12 levels -25--25
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3898 accepted 2026-11-18T01:38:00Z segments 3
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611180200_57803.json upload 2026-11-18T02:00:31Z sp 7 levels 0-0
+pn_snapshot blob data/PN/PN_202611180230_57804.json upload 2026-11-18T02:30:46Z sp 8 levels 0-0
+pn_snapshot blob data/PN/PN_202611180300_57805.json upload 2026-11-18T03:00:48Z sp 9 levels 0-0
+pn_snapshot blob data/PN/PN_202611180330_57806.json upload 2026-11-18T03:30:45Z sp 10 levels 0-0
+pn_snapshot blob data/PN/PN_202611180400_57807.json upload 2026-11-18T04:00:36Z sp 11 levels 0-0
+pn_snapshot blob data/PN/PN_202611180430_57808.json upload 2026-11-18T04:30:49Z sp 12 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16510 accepted 2026-11-18T02:09:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611180230_57804.json upload 2026-11-18T02:30:46Z sp 8 levels 25-25
+pn_snapshot blob data/PN/PN_202611180300_57805.json upload 2026-11-18T03:00:48Z sp 9 levels 25-25
+pn_snapshot blob data/PN/PN_202611180330_57806.json upload 2026-11-18T03:30:45Z sp 10 levels 15-15
+pn_snapshot blob data/PN/PN_202611180400_57807.json upload 2026-11-18T04:00:36Z sp 11 levels -25--25
+pn_snapshot blob data/PN/PN_202611180430_57808.json upload 2026-11-18T04:30:49Z sp 12 levels -25--25
+pn_snapshot blob data/PN/PN_202611180500_57809.json upload 2026-11-18T05:00:47Z sp 13 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16511 accepted 2026-11-18T02:33:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611180300_57805.json upload 2026-11-18T03:00:48Z sp 9 levels 25-25
+pn_snapshot blob data/PN/PN_202611180330_57806.json upload 2026-11-18T03:30:45Z sp 10 levels 15-15
+pn_snapshot blob data/PN/PN_202611180400_57807.json upload 2026-11-18T04:00:36Z sp 11 levels -25--25
+pn_snapshot blob data/PN/PN_202611180430_57808.json upload 2026-11-18T04:30:49Z sp 12 levels -25--25
+pn_snapshot blob data/PN/PN_202611180500_57809.json upload 2026-11-18T05:00:47Z sp 13 levels 0-0
+pn_snapshot blob data/PN/PN_202611180530_57810.json upload 2026-11-18T05:30:39Z sp 14 levels -25--25
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16512 accepted 2026-11-18T03:12:00Z segments 3
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611180330_57806.json upload 2026-11-18T03:30:45Z sp 10 levels 15-15
+pn_snapshot blob data/PN/PN_202611180400_57807.json upload 2026-11-18T04:00:36Z sp 11 levels -25--25
+pn_snapshot blob data/PN/PN_202611180430_57808.json upload 2026-11-18T04:30:49Z sp 12 levels -25--25
+pn_snapshot blob data/PN/PN_202611180500_57809.json upload 2026-11-18T05:00:47Z sp 13 levels 0-0
+pn_snapshot blob data/PN/PN_202611180530_57810.json upload 2026-11-18T05:30:39Z sp 14 levels -25--25
+pn_snapshot blob data/PN/PN_202611180600_57811.json upload 2026-11-18T06:00:48Z sp 15 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16513 accepted 2026-11-18T03:58:00Z segments 3
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611180400_57807.json upload 2026-11-18T04:00:36Z sp 11 levels -25--25
+pn_snapshot blob data/PN/PN_202611180430_57808.json upload 2026-11-18T04:30:49Z sp 12 levels -25--25
+pn_snapshot blob data/PN/PN_202611180500_57809.json upload 2026-11-18T05:00:47Z sp 13 levels 0-0
+pn_snapshot blob data/PN/PN_202611180530_57810.json upload 2026-11-18T05:30:39Z sp 14 levels -25--25
+pn_snapshot blob data/PN/PN_202611180600_57811.json upload 2026-11-18T06:00:48Z sp 15 levels 0-0
+pn_snapshot blob data/PN/PN_202611180630_57812.json upload 2026-11-18T06:30:44Z sp 16 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16514 accepted 2026-11-18T04:18:00Z segments 1
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611180430_57808.json upload 2026-11-18T04:30:49Z sp 12 levels -25--25
+pn_snapshot blob data/PN/PN_202611180500_57809.json upload 2026-11-18T05:00:47Z sp 13 levels 0-0
+pn_snapshot blob data/PN/PN_202611180530_57810.json upload 2026-11-18T05:30:39Z sp 14 levels -25--25
+pn_snapshot blob data/PN/PN_202611180600_57811.json upload 2026-11-18T06:00:48Z sp 15 levels 0-0
+pn_snapshot blob data/PN/PN_202611180630_57812.json upload 2026-11-18T06:30:44Z sp 16 levels 0-0
+pn_snapshot blob data/PN/PN_202611180701_57813.json upload 2026-11-18T07:01:51Z sp 17 levels 5-5
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27575 accepted 2026-11-18T15:28:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181530_57830.json upload 2026-11-18T15:30:51Z sp 34 levels 32-18,18-18
+pn_snapshot blob data/PN/PN_202611181601_57831.json upload 2026-11-18T16:02:07Z sp 35 levels 18-27,27-27
+pn_snapshot blob data/PN/PN_202611181630_57832.json upload 2026-11-18T16:30:40Z sp 36 levels 27-33,33-33
+pn_snapshot blob data/PN/PN_202611181700_57833.json upload 2026-11-18T17:00:38Z sp 37 levels 33-22,22-22
+pn_snapshot blob data/PN/PN_202611181730_57834.json upload 2026-11-18T17:30:51Z sp 38 levels 22-33,33-33
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 33-18,18-18
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3903 accepted 2026-11-18T15:34:00Z segments 3
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181601_57831.json upload 2026-11-18T16:02:07Z sp 35 levels 37-37
+pn_snapshot blob data/PN/PN_202611181630_57832.json upload 2026-11-18T16:30:40Z sp 36 levels 37-37
+pn_snapshot blob data/PN/PN_202611181700_57833.json upload 2026-11-18T17:00:38Z sp 37 levels 37-37
+pn_snapshot blob data/PN/PN_202611181730_57834.json upload 2026-11-18T17:30:51Z sp 38 levels 37-37
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 37-49,49-49,49-32
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 32-36,36-36
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27576 accepted 2026-11-18T15:54:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181601_57831.json upload 2026-11-18T16:02:07Z sp 35 levels 18-27,27-27
+pn_snapshot blob data/PN/PN_202611181630_57832.json upload 2026-11-18T16:30:40Z sp 36 levels 27-33,33-33
+pn_snapshot blob data/PN/PN_202611181700_57833.json upload 2026-11-18T17:00:38Z sp 37 levels 33-22,22-22
+pn_snapshot blob data/PN/PN_202611181730_57834.json upload 2026-11-18T17:30:51Z sp 38 levels 22-33,33-33
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 33-18,18-18
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 18-14,14-14
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3904 accepted 2026-11-18T16:06:00Z segments 3
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181630_57832.json upload 2026-11-18T16:30:40Z sp 36 levels 37-37
+pn_snapshot blob data/PN/PN_202611181700_57833.json upload 2026-11-18T17:00:38Z sp 37 levels 37-37
+pn_snapshot blob data/PN/PN_202611181730_57834.json upload 2026-11-18T17:30:51Z sp 38 levels 37-37
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 37-49,49-49,49-32
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 32-36,36-36
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 36-49,49-49
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27577 accepted 2026-11-18T16:06:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181630_57832.json upload 2026-11-18T16:30:40Z sp 36 levels 27-33,33-33
+pn_snapshot blob data/PN/PN_202611181700_57833.json upload 2026-11-18T17:00:38Z sp 37 levels 33-22,22-22
+pn_snapshot blob data/PN/PN_202611181730_57834.json upload 2026-11-18T17:30:51Z sp 38 levels 22-33,33-33
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 33-18,18-18
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 18-14,14-14
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 14-33,33-33
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16515 accepted 2026-11-18T16:20:00Z segments 3
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181630_57832.json upload 2026-11-18T16:30:40Z sp 36 levels 12-12
+pn_snapshot blob data/PN/PN_202611181700_57833.json upload 2026-11-18T17:00:38Z sp 37 levels 20-20
+pn_snapshot blob data/PN/PN_202611181730_57834.json upload 2026-11-18T17:30:51Z sp 38 levels 42-42
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 10-10
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 10-10
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 10-10
+mels_notices_in_3h 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T21:00:00Z 10 to 2026-11-18T21:30:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T20:30:00Z 10 to 2026-11-18T21:00:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T20:00:00Z 10 to 2026-11-18T20:30:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T19:30:00Z 10 to 2026-11-18T20:00:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T19:02:00Z 10 to 2026-11-18T19:30:00Z 10
+mels_notice at 2026-11-18T17:25:21Z seq 262891878 2026-11-18T19:00:00Z 42 to 2026-11-18T19:02:00Z 42
+mels_notice at 2026-11-18T17:25:21Z seq 262891878 2026-11-18T18:30:00Z 42 to 2026-11-18T19:00:00Z 42
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T22:30:00Z 10 to 2026-11-18T23:00:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T22:00:00Z 10 to 2026-11-18T22:30:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T21:30:00Z 10 to 2026-11-18T22:00:00Z 10
+mils_notices_in_3h 0
+acceptance V__PHABI010 3905 accepted 2026-11-18T16:25:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181630_57832.json upload 2026-11-18T16:30:40Z sp 36 levels 37-37
+pn_snapshot blob data/PN/PN_202611181700_57833.json upload 2026-11-18T17:00:38Z sp 37 levels 37-37
+pn_snapshot blob data/PN/PN_202611181730_57834.json upload 2026-11-18T17:30:51Z sp 38 levels 37-37
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 37-49,49-49,49-32
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 32-36,36-36
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 36-49,49-49
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16516 accepted 2026-11-18T16:33:00Z segments 1
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181700_57833.json upload 2026-11-18T17:00:38Z sp 37 levels 20-20
+pn_snapshot blob data/PN/PN_202611181730_57834.json upload 2026-11-18T17:30:51Z sp 38 levels 42-42
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 10-10
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 10-10
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 10-10
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 10-10
+mels_notices_in_3h 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T21:00:00Z 10 to 2026-11-18T21:30:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T20:30:00Z 10 to 2026-11-18T21:00:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T20:00:00Z 10 to 2026-11-18T20:30:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T19:30:00Z 10 to 2026-11-18T20:00:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T19:02:00Z 10 to 2026-11-18T19:30:00Z 10
+mels_notice at 2026-11-18T17:25:21Z seq 262891878 2026-11-18T19:00:00Z 42 to 2026-11-18T19:02:00Z 42
+mels_notice at 2026-11-18T17:25:21Z seq 262891878 2026-11-18T18:30:00Z 42 to 2026-11-18T19:00:00Z 42
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T22:30:00Z 10 to 2026-11-18T23:00:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T22:00:00Z 10 to 2026-11-18T22:30:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T21:30:00Z 10 to 2026-11-18T22:00:00Z 10
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27578 accepted 2026-11-18T16:43:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181700_57833.json upload 2026-11-18T17:00:38Z sp 37 levels 33-22,22-22
+pn_snapshot blob data/PN/PN_202611181730_57834.json upload 2026-11-18T17:30:51Z sp 38 levels 22-33,33-33
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 33-18,18-18
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 18-14,14-14
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 14-33,33-33
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 33-24,24-24
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3906 accepted 2026-11-18T16:44:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181700_57833.json upload 2026-11-18T17:00:38Z sp 37 levels 37-37
+pn_snapshot blob data/PN/PN_202611181730_57834.json upload 2026-11-18T17:30:51Z sp 38 levels 37-37
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 37-49,49-49,49-32
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 32-36,36-36
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 36-49,49-49
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 49-49,49-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16517 accepted 2026-11-18T16:46:00Z segments 3
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181700_57833.json upload 2026-11-18T17:00:38Z sp 37 levels 20-20
+pn_snapshot blob data/PN/PN_202611181730_57834.json upload 2026-11-18T17:30:51Z sp 38 levels 42-42
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 10-10
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 10-10
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 10-10
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 10-10
+mels_notices_in_3h 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T21:00:00Z 10 to 2026-11-18T21:30:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T20:30:00Z 10 to 2026-11-18T21:00:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T20:00:00Z 10 to 2026-11-18T20:30:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T19:30:00Z 10 to 2026-11-18T20:00:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T19:02:00Z 10 to 2026-11-18T19:30:00Z 10
+mels_notice at 2026-11-18T17:25:21Z seq 262891878 2026-11-18T19:00:00Z 42 to 2026-11-18T19:02:00Z 42
+mels_notice at 2026-11-18T17:25:21Z seq 262891878 2026-11-18T18:30:00Z 42 to 2026-11-18T19:00:00Z 42
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T22:30:00Z 10 to 2026-11-18T23:00:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T22:00:00Z 10 to 2026-11-18T22:30:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T21:30:00Z 10 to 2026-11-18T22:00:00Z 10
+mils_notices_in_3h 0
+acceptance V__PHABI010 3907 accepted 2026-11-18T16:59:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181700_57833.json upload 2026-11-18T17:00:38Z sp 37 levels 37-37
+pn_snapshot blob data/PN/PN_202611181730_57834.json upload 2026-11-18T17:30:51Z sp 38 levels 37-37
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 37-49,49-49,49-32
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 32-36,36-36
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 36-49,49-49
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 49-49,49-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16518 accepted 2026-11-18T16:59:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181700_57833.json upload 2026-11-18T17:00:38Z sp 37 levels 20-20
+pn_snapshot blob data/PN/PN_202611181730_57834.json upload 2026-11-18T17:30:51Z sp 38 levels 42-42
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 10-10
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 10-10
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 10-10
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 10-10
+mels_notices_in_3h 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T21:00:00Z 10 to 2026-11-18T21:30:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T20:30:00Z 10 to 2026-11-18T21:00:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T20:00:00Z 10 to 2026-11-18T20:30:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T19:30:00Z 10 to 2026-11-18T20:00:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T19:02:00Z 10 to 2026-11-18T19:30:00Z 10
+mels_notice at 2026-11-18T17:25:21Z seq 262891878 2026-11-18T19:00:00Z 42 to 2026-11-18T19:02:00Z 42
+mels_notice at 2026-11-18T17:25:21Z seq 262891878 2026-11-18T18:30:00Z 42 to 2026-11-18T19:00:00Z 42
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T22:30:00Z 10 to 2026-11-18T23:00:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T22:00:00Z 10 to 2026-11-18T22:30:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T21:30:00Z 10 to 2026-11-18T22:00:00Z 10
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27579 accepted 2026-11-18T16:59:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181700_57833.json upload 2026-11-18T17:00:38Z sp 37 levels 33-22,22-22
+pn_snapshot blob data/PN/PN_202611181730_57834.json upload 2026-11-18T17:30:51Z sp 38 levels 22-33,33-33
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 33-18,18-18
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 18-14,14-14
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 14-33,33-33
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 33-24,24-24
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16519 accepted 2026-11-18T17:14:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181730_57834.json upload 2026-11-18T17:30:51Z sp 38 levels 42-42
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 10-10
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 10-10
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 10-10
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 10-10
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 10-10
+mels_notices_in_3h 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T21:00:00Z 10 to 2026-11-18T21:30:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T20:30:00Z 10 to 2026-11-18T21:00:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T20:00:00Z 10 to 2026-11-18T20:30:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T19:30:00Z 10 to 2026-11-18T20:00:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T19:02:00Z 10 to 2026-11-18T19:30:00Z 10
+mels_notice at 2026-11-18T17:25:21Z seq 262891878 2026-11-18T19:00:00Z 42 to 2026-11-18T19:02:00Z 42
+mels_notice at 2026-11-18T17:25:21Z seq 262891878 2026-11-18T18:30:00Z 42 to 2026-11-18T19:00:00Z 42
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T22:30:00Z 10 to 2026-11-18T23:00:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T22:00:00Z 10 to 2026-11-18T22:30:00Z 10
+mels_notice at 2026-11-18T17:25:22Z seq 262491234 2026-11-18T21:30:00Z 10 to 2026-11-18T22:00:00Z 10
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27580 accepted 2026-11-18T17:14:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181730_57834.json upload 2026-11-18T17:30:51Z sp 38 levels 22-33,33-33
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 33-18,18-18
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 18-14,14-14
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 14-33,33-33
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 33-24,24-24
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 24-18,18-18
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3908 accepted 2026-11-18T17:15:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181730_57834.json upload 2026-11-18T17:30:51Z sp 38 levels 37-37
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 37-49,49-49,49-32
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 32-36,36-36
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 36-49,49-49
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 49-49,49-0
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3909 accepted 2026-11-18T17:36:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 37-49,49-49,49-32
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 32-36,36-36
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 36-49,49-49
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 49-49,49-0
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 0-0
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16520 accepted 2026-11-18T17:36:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 10-10
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 10-10
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 10-10
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 10-10
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 10-10
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 10-10
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27581 accepted 2026-11-18T17:36:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 33-18,18-18
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 18-14,14-14
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 14-33,33-33
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 33-24,24-24
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 24-18,18-18
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 18-5,5-5
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16521 accepted 2026-11-18T17:59:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 10-10
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 10-10
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 10-10
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 10-10
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 10-10
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 10-10
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27582 accepted 2026-11-18T17:59:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 33-18,18-18
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 18-14,14-14
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 14-33,33-33
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 33-24,24-24
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 24-18,18-18
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 18-5,5-5
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3911 accepted 2026-11-18T18:00:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181800_57835.json upload 2026-11-18T18:00:43Z sp 39 levels 37-49,49-49,49-32
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 32-36,36-36
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 36-49,49-49
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 49-49,49-0
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 0-0
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3914 accepted 2026-11-18T18:13:00Z segments 3
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 32-36,36-36
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 36-49,49-49
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 49-49,49-0
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 0-0
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 0-0
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3915 accepted 2026-11-18T18:20:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 32-36,36-36
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 36-49,49-49
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 49-49,49-0
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 0-0
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 0-0
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16523 accepted 2026-11-18T18:20:00Z segments 1
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 10-10
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 10-10
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 10-10
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 10-10
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 10-10
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 10-10
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27583 accepted 2026-11-18T18:21:00Z segments 3
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181831_57836.json upload 2026-11-18T18:31:48Z sp 40 levels 18-14,14-14
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 14-33,33-33
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 33-24,24-24
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 24-18,18-18
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 18-5,5-5
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 5-14,14-14
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27584 accepted 2026-11-18T18:34:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 14-33,33-33
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 33-24,24-24
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 24-18,18-18
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 18-5,5-5
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 5-14,14-14
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 14-19,19-19
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3916 accepted 2026-11-18T18:35:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 36-49,49-49
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 49-49,49-0
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 0-0
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 0-0
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 0-0
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27585 accepted 2026-11-18T18:44:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 14-33,33-33
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 33-24,24-24
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 24-18,18-18
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 18-5,5-5
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 5-14,14-14
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 14-19,19-19
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3917 accepted 2026-11-18T18:45:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 36-49,49-49
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 49-49,49-0
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 0-0
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 0-0
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 0-0
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16524 accepted 2026-11-18T18:45:00Z segments 3
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181900_57837.json upload 2026-11-18T19:00:47Z sp 41 levels 10-10
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 10-10
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 10-10
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 10-10
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 10-10
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 10-10
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3918 accepted 2026-11-18T19:01:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 49-49,49-0
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 0-0
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 0-0
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 0-0
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 0-0
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 24-24
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27586 accepted 2026-11-18T19:01:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 33-24,24-24
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 24-18,18-18
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 18-5,5-5
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 5-14,14-14
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 14-19,19-19
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 19-0,0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16525 accepted 2026-11-18T19:09:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 10-10
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 10-10
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 10-10
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 10-10
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 10-10
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 49-49
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27587 accepted 2026-11-18T19:10:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 33-24,24-24
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 24-18,18-18
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 18-5,5-5
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 5-14,14-14
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 14-19,19-19
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 19-0,0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3919 accepted 2026-11-18T19:11:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 49-49,49-0
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 0-0
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 0-0
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 0-0
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 0-0
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 24-24
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3920 accepted 2026-11-18T19:23:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 49-49,49-0
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 0-0
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 0-0
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 0-0
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 0-0
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 24-24
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16526 accepted 2026-11-18T19:23:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 10-10
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 10-10
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 10-10
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 10-10
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 10-10
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 49-49
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27588 accepted 2026-11-18T19:23:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611181930_57838.json upload 2026-11-18T19:30:41Z sp 42 levels 33-24,24-24
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 24-18,18-18
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 18-5,5-5
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 5-14,14-14
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 14-19,19-19
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 19-0,0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3921 accepted 2026-11-18T19:38:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 0-0
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 0-0
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 0-0
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 0-0
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 24-24
+pn_snapshot blob data/PN/PN_202611182230_57844.json upload 2026-11-18T22:30:36Z sp 48 levels 24-24
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16527 accepted 2026-11-18T19:38:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 10-10
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 10-10
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 10-10
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 10-10
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 49-49
+pn_snapshot blob data/PN/PN_202611182230_57844.json upload 2026-11-18T22:30:36Z sp 48 levels 20-20
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27589 accepted 2026-11-18T19:38:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 24-18,18-18
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 18-5,5-5
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 5-14,14-14
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 14-19,19-19
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 19-0,0-0
+pn_snapshot blob data/PN/PN_202611182230_57844.json upload 2026-11-18T22:30:36Z sp 48 levels 0-0,0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3922 accepted 2026-11-18T19:53:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 0-0
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 0-0
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 0-0
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 0-0
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 24-24
+pn_snapshot blob data/PN/PN_202611182230_57844.json upload 2026-11-18T22:30:36Z sp 48 levels 24-24
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16528 accepted 2026-11-18T19:53:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 10-10
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 10-10
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 10-10
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 10-10
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 49-49
+pn_snapshot blob data/PN/PN_202611182230_57844.json upload 2026-11-18T22:30:36Z sp 48 levels 20-20
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27590 accepted 2026-11-18T19:53:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611182000_57839.json upload 2026-11-18T20:00:47Z sp 43 levels 24-18,18-18
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 18-5,5-5
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 5-14,14-14
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 14-19,19-19
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 19-0,0-0
+pn_snapshot blob data/PN/PN_202611182230_57844.json upload 2026-11-18T22:30:36Z sp 48 levels 0-0,0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance V__PHABI010 3923 accepted 2026-11-18T20:04:00Z segments 1
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 0-0
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 0-0
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 0-0
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 24-24
+pn_snapshot blob data/PN/PN_202611182230_57844.json upload 2026-11-18T22:30:36Z sp 48 levels 24-24
+pn_snapshot blob data/PN/PN_202611182300_57845.json upload 2026-11-18T23:00:42Z sp 1 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16529 accepted 2026-11-18T20:04:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 10-10
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 10-10
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 10-10
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 49-49
+pn_snapshot blob data/PN/PN_202611182230_57844.json upload 2026-11-18T22:30:36Z sp 48 levels 20-20
+pn_snapshot blob data/PN/PN_202611182300_57845.json upload 2026-11-18T23:00:42Z sp 1 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27591 accepted 2026-11-18T20:07:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 18-5,5-5
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 5-14,14-14
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 14-19,19-19
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 19-0,0-0
+pn_snapshot blob data/PN/PN_202611182230_57844.json upload 2026-11-18T22:30:36Z sp 48 levels 0-0,0-0
+pn_snapshot blob data/PN/PN_202611182300_57845.json upload 2026-11-18T23:00:42Z sp 1 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16530 accepted 2026-11-18T20:17:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 10-10
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 10-10
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 10-10
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 49-49
+pn_snapshot blob data/PN/PN_202611182230_57844.json upload 2026-11-18T22:30:36Z sp 48 levels 20-20
+pn_snapshot blob data/PN/PN_202611182300_57845.json upload 2026-11-18T23:00:42Z sp 1 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27592 accepted 2026-11-18T20:19:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611182030_57840.json upload 2026-11-18T20:30:44Z sp 44 levels 18-5,5-5
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 5-14,14-14
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 14-19,19-19
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 19-0,0-0
+pn_snapshot blob data/PN/PN_202611182230_57844.json upload 2026-11-18T22:30:36Z sp 48 levels 0-0,0-0
+pn_snapshot blob data/PN/PN_202611182300_57845.json upload 2026-11-18T23:00:42Z sp 1 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16531 accepted 2026-11-18T20:34:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611182100_57841.json upload 2026-11-18T21:00:48Z sp 45 levels 10-10
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 10-10
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 49-49
+pn_snapshot blob data/PN/PN_202611182230_57844.json upload 2026-11-18T22:30:36Z sp 48 levels 20-20
+pn_snapshot blob data/PN/PN_202611182300_57845.json upload 2026-11-18T23:00:42Z sp 1 levels 0-0
+pn_snapshot blob data/PN/PN_202611182330_57846.json upload 2026-11-18T23:30:32Z sp 2 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16532 accepted 2026-11-18T21:21:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611182130_57842.json upload 2026-11-18T21:30:41Z sp 46 levels 10-10
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 49-49
+pn_snapshot blob data/PN/PN_202611182230_57844.json upload 2026-11-18T22:30:36Z sp 48 levels 20-20
+pn_snapshot blob data/PN/PN_202611182300_57845.json upload 2026-11-18T23:00:42Z sp 1 levels 0-0
+pn_snapshot blob data/PN/PN_202611182330_57846.json upload 2026-11-18T23:30:32Z sp 2 levels 0-0
+pn_snapshot blob data/PN/PN_202611190000_57847.json upload 2026-11-19T00:00:39Z sp 3 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance 2__PFLEX002 16533 accepted 2026-11-18T21:41:00Z segments 2
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611182200_57843.json upload 2026-11-18T22:00:37Z sp 47 levels 49-49
+pn_snapshot blob data/PN/PN_202611182230_57844.json upload 2026-11-18T22:30:36Z sp 48 levels 20-20
+pn_snapshot blob data/PN/PN_202611182300_57845.json upload 2026-11-18T23:00:42Z sp 1 levels 0-0
+pn_snapshot blob data/PN/PN_202611182330_57846.json upload 2026-11-18T23:30:32Z sp 2 levels 0-0
+pn_snapshot blob data/PN/PN_202611190000_57847.json upload 2026-11-19T00:00:39Z sp 3 levels 0-0
+pn_snapshot blob data/PN/PN_202611190030_57848.json upload 2026-11-19T00:30:38Z sp 4 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+acceptance E_ARBRB-1 27630 accepted 2026-11-22T08:53:00Z segments 3
+class still_untimeable blobs_in_3h 6 periods_in_3h 6 periods_with_two_blobs 0
+pn_snapshot blob data/PN/PN_202611220901_58009.json upload 2026-11-22T09:01:44Z sp 21 levels 0-0
+pn_snapshot blob data/PN/PN_202611220930_58010.json upload 2026-11-22T09:30:36Z sp 22 levels 0-2,2-2
+pn_snapshot blob data/PN/PN_202611221000_58011.json upload 2026-11-22T10:00:39Z sp 23 levels 2-0,0-0
+pn_snapshot blob data/PN/PN_202611221030_58012.json upload 2026-11-22T10:30:53Z sp 24 levels 0-0
+pn_snapshot blob data/PN/PN_202611221100_58013.json upload 2026-11-22T11:00:45Z sp 25 levels 0-0
+pn_snapshot blob data/PN/PN_202611221130_58014.json upload 2026-11-22T11:30:39Z sp 26 levels 0-0
+mels_notices_in_3h 0
+mils_notices_in_3h 0
+national_grid_ids AG-HAB01P AG-PFLX02 ARBRB-1
+neso_package obp-non-bm-physical-notifications
+neso_resource dfe1d229-e973-43c6-b5eb-c28ad59d7136
+neso_fields Level From, Unit ID, Time From, Time To, _id, Data, Level To
+neso_notification_time_field no
+neso_rows_for_these_bm_units 0
+class_confirmed_loop 0
+class_not_a_loop 0
+class_still_untimeable 80
+acceptances_with_mels_notice_after 5
+acceptances_with_mils_notice_after 0
+verdict fail
+verdict_reason no open PN or FPN source published a second version of a settlement period, so a PN change cannot be ordered against the acceptance
+elapsed_s 35.1
+http_requests 348
+output_lines 907

@@ -24,3 +24,15 @@ The volume lines are the reproducibility check. `published_mwh` is Elexon BOAV `
 `loops_confirmed 0` is a fixed line. Both scripts print it for every selected unit, and neither has a branch that can print another number. The public PN payload has no submission timestamp, so these scripts cannot confirm a loop. The measured counts are the repeated system-bid pairs in the same blocks: 147, 125, and 134 inside 3 hours.
 
 Cost lines are estimates for one system bid. They are not an attributed loop cost.
+
+## PN time
+
+`ts/pn-time.ts` asks whether an open feed can time a PN change against a soFlag bid. It is throwaway, same as the volume scripts.
+
+From the repo root, with network access.
+
+```bash
+node --experimental-strip-types scratch/spike/ts/pn-time.ts
+```
+
+`output/pn-time.txt` is the stdout from 2026-11-29. The process exits 0 for either verdict. The verdict line is computed from the class counts in that file.
