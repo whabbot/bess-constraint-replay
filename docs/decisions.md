@@ -217,3 +217,19 @@ Repeated means two `SystemBid` values for the same unit where the later value ha
 The appendix cost is an estimate. The bid component is the sum of bid price times signed pair volume. Replacement is the half-hour megawatt-hour-weighted average accepted offer price times the magnitude of `SystemBid.volumeMwh`. Net is those two sums. No priced accepted-offer volume returns `missingOfferPrice`.
 
 Who decided. Wail, 2026-11-29, required unconfirmed estimates and the IRIS wait. The agent kept the function signatures and chose the same-day order above.
+
+## 2026-11-29 No IRIS capture
+
+Decision. There will be no IRIS capture. Loops stay unconfirmed estimates. Decided by Wail.
+
+The same-day entries above leave a confirmed loop waiting on an IRIS capture of PN submission time. This entry is the later choice. Capture is skipped.
+
+Options considered.
+
+- Continuous PN capture.
+- MELS and MILS capture.
+- Skip. This is the choice.
+
+Evidence. A read-only live peek of Wail's IRIS queue, from 17:18 to 17:38 GMT on 29 November 2026, saw 3928 messages. PN arrives as one file per half-hour at gate closure. One file is `PN_202611291730_58362.json`, with 2842 rows, covering settlement period 38 only. The rows have no publish time and no submission time. Ordering a PN revision against an acceptance, from IRIS or from the public archive, comes down to whether that period's gate closure is after `acceptanceTime`. BOALF carries `acceptanceTime` to the minute. MELS and MILS carry `notificationTime` for limits. A PN row still has no submission time. IRIS needs AMQP over WebSockets on port 443. A raw capture would be about 0.8 GB a day.
+
+Who decided. Wail, 2026-11-29.
