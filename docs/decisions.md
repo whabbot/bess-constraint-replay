@@ -233,3 +233,31 @@ Options considered.
 Evidence. A read-only live peek of Wail's IRIS queue, from 17:18 to 17:38 GMT on 29 November 2026, saw 3928 messages. PN arrives as one file per half-hour at gate closure. One file is `PN_202611291730_58362.json`, with 2842 rows, covering settlement period 38 only. The rows have no publish time and no submission time. Ordering a PN revision against an acceptance, from IRIS or from the public archive, comes down to whether that period's gate closure is after `acceptanceTime`. BOALF carries `acceptanceTime` to the minute. MELS and MILS carry `notificationTime` for limits. A PN row still has no submission time. IRIS needs AMQP over WebSockets on port 443. A raw capture would be about 0.8 GB a day.
 
 Who decided. Wail, 2026-11-29.
+
+## 2026-11-29 INDGEN and INDDEM jumps stay a later spike
+
+Decision. A later spike may test whether INDGEN and INDDEM boundary jumps, using `publishTime` on each half-hour, line up with a re-sell between two bid-downs of a known unconfirmed loop on 2026-11-18. That lineup would be a supporting hint only. It would not confirm that a loop occurred. This change does not run that spike. Work stays on estimates.
+
+Options considered.
+
+- Run the spike now and treat a lineup as confirmation. Rejected. Public PN still has no submission time, so a loop stays unconfirmed.
+- Drop the idea. Wail asked to keep it as a possible follow-up and continue on estimates.
+
+Evidence. The unconfirmed-loop decision on 2026-11-29. The day-ahead type has no active-constraint flag.
+
+Who decided. Wail, 2026-11-29.
+
+## 2026-11-29 Rule 3A delta is zero after the reorder
+
+Decision. `replay3A` builds the observed marked-bid order and the 3A order. Both sequences keep the same bids. `SystemBid` has volume and no price, and the function is not given a constraint requirement, so the supported pound totals are 0. `observedGbp`, `replayedGbp`, and `deltaGbp` are 0 after that reorder. A non-storage mark for a unit stays in force if a later mark for the same unit and group says storage. The live page passes an empty mark list. NESO JSON is parsed in `src/app/neso.ts`. `replay3A` does not grow an extra field.
+
+Options considered.
+
+- Treat signed volume, a rank, or a weighted index as pounds. Rejected. Those are not money, and the type is `GbpEstimate`.
+- Drop storage bids when non-storage volume looks large enough. Rejected. The inputs have no constraint requirement, so there is no basis to drop them.
+- Attach the day-ahead row to `Counterfactual3A`. Rejected. Limit and flow are measurements on the panel, not a 3A outcome.
+- Use 0 as the `notApplied` stand-in. Rejected. `notApplied` has no pound fields.
+
+Evidence. `docs/types.md` counterfactual section. NESO option 3A in document 389366, which still uses storage when non-storage volume is short. Datastore resource `38a18ec1-9e40-465d-93fb-301e80fd1352`, `_id` 768532, `Limit_MW` 3350 and `Flow_MW` `"3087"`.
+
+Who decided. The agent, for this implementation.

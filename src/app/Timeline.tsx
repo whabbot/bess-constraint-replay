@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { Counterfactual } from "./Counterfactual.tsx";
 import { formatGbp, type DayScreen, type LoopStatus } from "./day.ts";
 
 function loopLabel(loop: LoopStatus): string {
@@ -48,6 +49,14 @@ export function Timeline(props: { readonly model: DayScreen }): ReactElement {
 						))}
 					</select>
 				</label>
+				<label>
+					Constraint group
+					<input name="group" type="text" defaultValue={model.group} />
+				</label>
+				<label>
+					Settlement period
+					<input name="period" type="number" min={1} max={48} defaultValue={model.period} />
+				</label>
 				<script
 					dangerouslySetInnerHTML={{
 						__html:
@@ -60,6 +69,12 @@ export function Timeline(props: { readonly model: DayScreen }): ReactElement {
 			) : null}
 			{model.unavailable === "notAProxy" ? <p>That unit is not a constraint-unit proxy.</p> : null}
 			<p className="estimate">{estimateText(model)}</p>
+			<Counterfactual
+				group={model.group}
+				period={model.period}
+				result={model.rule3a}
+				dayAhead={model.dayAhead}
+			/>
 			{model.unpricedBids > 0 ? (
 				<p>{model.unpricedBids} system bids are not priced and are left out of this estimate.</p>
 			) : null}

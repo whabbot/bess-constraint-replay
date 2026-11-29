@@ -30,9 +30,11 @@ From the repo root.
 npm install && npm start
 ```
 
-Open http://127.0.0.1:4173/?date=2026-11-18&unit=E_ARBRB-1
+Open http://127.0.0.1:4173/?date=2026-11-18&unit=E_ARBRB-1&group=SCOTEX
 
 The screen lists constraint-unit proxies for that day, the published and computed bid volume for each system bid, confirmed loops, and an estimate total. The first load of a unit fetches public Elexon bid and offer prices into `cache/day-view`. A later load of that day performs no HTTP. Costs on the screen are estimates. Loops stay unconfirmed.
+
+The same URL shows the rule 3A panel. The live page applies no non-storage marks, so the panel reads `notApplied` and does not print a pound delta. Settlement period 32 is the default when the URL omits `period`. The panel prints the NESO Data Portal day-ahead limit and flow for that half-hour from dataset `day-ahead-constraint-flows-and-limits`. Those figures are measurements. They are not a flag that the constraint is active. The first load of a date caches the raw NESO JSON under `cache/neso`.
 
 ```bash
 npm test
