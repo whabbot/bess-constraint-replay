@@ -12,7 +12,7 @@ The timeline is one page. It shows the proxy banner, the units for the selected 
 ## How to get to it (user POV)
 
 - Start the page with `npm start`.
-- Open `/?date=2026-11-18&unit=E_ARBRB-1`.
+- Open `/?date=2026-11-18&unit=E_ARBRB-1&group=SCOTEX`.
 - Change **Proxy unit**, **Constraint group**, **Settlement period**, or **Settlement date**.
 
 There is no submit button. A change submits the form.
@@ -26,7 +26,7 @@ Preconditions:
 - Doctor after launch prints `server_alive` and `day_http 200`.
 - `google-chrome` is on `PATH`. Playwright uses that Chrome. Do not run `npx playwright install`.
 
-- **Open the day.** The address is `http://127.0.0.1:$PORT/?date=2026-11-18&unit=E_ARBRB-1`. The banner text contains `Constraint-unit proxy`. The estimate paragraph starts with `Estimate total` and contains `GBP`. The page contains `Every cost is an estimate` and does not contain `final charge`.
+- **Open the day.** The address is `http://127.0.0.1:$PORT/?date=2026-11-18&unit=E_ARBRB-1&group=SCOTEX`. The banner text contains `Constraint-unit proxy`. The estimate paragraph starts with `Estimate total` and contains `GBP`. The page contains `Every cost is an estimate` and does not contain `final charge`.
 - **Read the row.** The row whose first cell is `27575` has period `32`, published MWh `-13.533333`, and computed MWh `-13.533333`.
 - **Read the loops line.** The line is `Confirmed loops 0. Every loop is unconfirmed.`
 - **Read the unit list.** The **Proxy unit** options are `2__PFLEX002`, `E_ARBRB-1`, and `V__PHABI010`, in that order.
@@ -51,6 +51,6 @@ node .cursor/skills/verify-bess-constraint-replay/scripts/drive-timeline.mjs "$B
 
 - The date widget can show a locale form such as `11/18/2026`. Judge the URL and the row text.
 - The estimate total is a different number from `1443.210703`. That net belongs to the loops check.
-- The opened URL omits `group` and `period`. The inputs still show `SCOTEX` and `32`. A later change submits every field, so the URL gains `group` and `period`.
+- The opened URL includes `group=SCOTEX` and omits `period`. The period input shows `32`. A later change submits every field, so the URL gains `period`.
 - The first load can take longer than 2 seconds because it fetches prices and the NESO day-ahead body. The under-2-second gate is the warm load.
 - Drive the server this run started. Do not drive a listener you did not start.

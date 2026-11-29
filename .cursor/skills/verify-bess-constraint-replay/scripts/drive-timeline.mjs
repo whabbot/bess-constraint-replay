@@ -36,8 +36,17 @@ try {
 	const page = await browser.newPage({ viewport: { width: 1280, height: 1100 } });
 	page.setDefaultTimeout(120000);
 
-	await page.goto(`${base}/?date=2026-11-18&unit=E_ARBRB-1`, { waitUntil: "domcontentloaded" });
-	note(`timeline_url ${page.url()}`);
+	const startUrl = `${base}/?date=2026-11-18&unit=E_ARBRB-1&group=SCOTEX`;
+	await page.goto(startUrl, { waitUntil: "domcontentloaded" });
+	const opened = new URL(page.url());
+	note(`timeline_url ${opened.pathname}${opened.search}`);
+	if (
+		opened.searchParams.get("date") !== "2026-11-18" ||
+		opened.searchParams.get("unit") !== "E_ARBRB-1" ||
+		opened.searchParams.get("group") !== "SCOTEX"
+	) {
+		fail("opened URL is not the SCOTEX day");
+	}
 
 	const bodyText = await page.locator("body").innerText();
 	if (!bodyText.includes("Constraint-unit proxy")) fail("missing proxy banner");
@@ -67,7 +76,10 @@ try {
 	const panel = (await page.locator("section.counterfactual").innerText()).replace(/\s+/g, " ").trim();
 	note(`rule3a_text ${panel}`);
 	if (!panel.includes("notApplied")) fail("rule 3A panel is not notApplied");
-	if (panel.includes("replayed") || panel.includes("Estimate delta")) fail("rule 3A panel prints a pound delta");
+	if (panel.includes("replayed") || panel.includes("Estimate delta") || panel.includes("GBP") || panel.includes("£")) {
+		fail("rule 3A panel contains a pound amount");
+	}
+	note("panel_currency absent");
 	const dayAhead = "SCOTEX at 2026-11-18T15:30:00. Day-ahead limit 3350 MW. Day-ahead flow 3087 MW.";
 	if (!panel.includes(dayAhead)) fail("day-ahead limit and flow are missing");
 	note(`day_ahead ${dayAhead}`);

@@ -10,8 +10,8 @@ The day page includes a rule 3A panel. With no marked non-storage actions, the p
 
 ## How to get to it (user POV)
 
-- Open `/?date=2026-11-18&unit=E_ARBRB-1`.
-- Read the heading **Rule 3A counterfactual**. The group and period inputs already show `SCOTEX` and `32`.
+- Open `/?date=2026-11-18&unit=E_ARBRB-1&group=SCOTEX`.
+- Read the heading **Rule 3A counterfactual**. The group and period inputs show `SCOTEX` and `32`.
 
 ## Driving it with Chromium
 
@@ -20,10 +20,10 @@ Preconditions:
 - The timeline row check has passed on this same page, before any control changes.
 - `cache/neso` was deleted before launch.
 
-- **Read the status.** The panel text contains `notApplied`. It does not contain `replayed` or `Estimate delta`.
+- **Read the status.** The panel text contains `notApplied`. It does not contain `replayed`, `Estimate delta`, `GBP`, or `£`. The estimate total elsewhere on the page does contain `GBP`. That amount stays outside this panel.
 - **Read the half-hour.** The panel text contains `SCOTEX at 2026-11-18T15:30:00. Day-ahead limit 3350 MW. Day-ahead flow 3087 MW.`
 - **Read the source line.** The panel names dataset `day-ahead-constraint-flows-and-limits`.
-- **Proof.** The timeline driver stdout contains `rule3a notApplied` and the `day_ahead` line above. The screenshot is taken while this panel is on screen.
+- **Proof.** The timeline driver stdout contains `panel_currency absent`, `rule3a notApplied`, and the `day_ahead` line above. The screenshot is taken while this panel is on screen. Leave the screenshot out of the git commit.
 
 ## Gotchas
 

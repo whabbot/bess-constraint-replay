@@ -39,7 +39,7 @@ Required command lines:
 - Loops stdout contains `confirmed_findings 0`, `unconfirmed_findings 102`, `label systemBidCostEstimate`, `acceptance 27575`, `settlement_period 32`, `net_gbp 1443.210703`, `abs_gap_gbp 0.000000`, and `result pass`. `classify_ms` is below `100`. Exit code 0.
 - Cold cache stdout contains `constraintUnitProxy 2__PFLEX002`, `constraintUnitProxy E_ARBRB-1`, `constraintUnitProxy V__PHABI010`, and `result pass`. `http_requests` is greater than 0.
 - Warm cache stdout contains those three proxy lines, `http_requests 0`, and `result pass`. `warm_read_ms` is below `1000`.
-- Timeline stdout contains `timeline_url` ending in `/?date=2026-11-18&unit=E_ARBRB-1`, `banner Constraint-unit proxy`, an `estimate_text` line that starts with `Estimate total` and contains `GBP`, `loops_text Confirmed loops 0. Every loop is unconfirmed.`, `row 27575 32 -13.533333 -13.533333 unconfirmed`, `proxy_options 2__PFLEX002 E_ARBRB-1 V__PHABI010`, `group_value SCOTEX`, `period_value 32`, `rule3a notApplied`, `day_ahead SCOTEX at 2026-11-18T15:30:00. Day-ahead limit 3350 MW. Day-ahead flow 3087 MW.`, `unit_change_url /?date=2026-11-18&unit=2__PFLEX002&group=SCOTEX&period=32`, `group_change_url /?date=2026-11-18&unit=2__PFLEX002&group=SSE&period=32`, `period_change_url /?date=2026-11-18&unit=2__PFLEX002&group=SSE&period=31`, `date_change_url /?date=2026-11-19&unit=2__PFLEX002&group=SSE&period=31`, `unknown_date This settlement date is not in the open fixture.`, `outside_proxy not offered`, and `result pass`.
+- Timeline stdout contains `timeline_url /?date=2026-11-18&unit=E_ARBRB-1&group=SCOTEX`, `banner Constraint-unit proxy`, an `estimate_text` line that starts with `Estimate total` and contains `GBP`, `loops_text Confirmed loops 0. Every loop is unconfirmed.`, `row 27575 32 -13.533333 -13.533333 unconfirmed`, `proxy_options 2__PFLEX002 E_ARBRB-1 V__PHABI010`, `group_value SCOTEX`, `period_value 32`, `panel_currency absent`, `rule3a notApplied`, `day_ahead SCOTEX at 2026-11-18T15:30:00. Day-ahead limit 3350 MW. Day-ahead flow 3087 MW.`, `unit_change_url /?date=2026-11-18&unit=2__PFLEX002&group=SCOTEX&period=32`, `group_change_url /?date=2026-11-18&unit=2__PFLEX002&group=SSE&period=32`, `period_change_url /?date=2026-11-18&unit=2__PFLEX002&group=SSE&period=31`, `date_change_url /?date=2026-11-19&unit=2__PFLEX002&group=SSE&period=31`, `unknown_date This settlement date is not in the open fixture.`, `outside_proxy not offered`, and `result pass`. The `GBP` on `estimate_text` is the page total. The rule 3A panel must not contain `GBP` or `£`.
 - Warm day-view stdout contains `warm_x_http_requests 0`. `warm_x_day_load_ms` is below `2000`. That header is the server handler clock for Elexon quote reads, from the start of the request until the HTML is finished, after `cache/day-view` is filled. The warm server log line contains `http_requests 0 neso_http_requests 0`. The cold server log line contains `neso_http_requests` with a count above 0.
 - `git status --short -- fixtures src package.json` is empty.
 
@@ -49,7 +49,7 @@ From the repo root, the script installs npm dependencies, deletes `cache/elexon`
 
 The page command is `npm start`, which runs `node --import tsx src/app/server.ts`. The script exports `PORT`. It uses `4173` when `http://127.0.0.1:4173/` does not answer. When that port answers, it binds a free port instead. It does not kill the other listener.
 
-Ready means the server log contains `timeline http://127.0.0.1:$PORT/` and a GET of `/?date=2026-11-18&unit=E_ARBRB-1` returns HTML that contains `Constraint-unit proxy` and `Estimate total`. The first GET waits on public Elexon price bodies and one NESO day-ahead body. Give it up to 120 seconds. An omitted `group` renders as `SCOTEX`. An omitted `period` renders as `32`.
+Ready means the server log contains `timeline http://127.0.0.1:$PORT/` and a GET of `/?date=2026-11-18&unit=E_ARBRB-1&group=SCOTEX` returns HTML that contains `Constraint-unit proxy` and `Estimate total`. The first GET waits on public Elexon price bodies and one NESO day-ahead body. Give it up to 120 seconds. An omitted `period` renders as `32`.
 
 ## Doctor
 
@@ -78,7 +78,7 @@ The script writes proof to `/tmp/bess-constraint-replay-verify/`. Keep these fil
 - `timeline-cold.headers`, `timeline-warm.headers`
 - `server.log`, `doctor-before.txt`, `doctor-after.txt`
 
-`timeline.png` is the Chrome screenshot of `/?date=2026-11-18&unit=E_ARBRB-1` before either control changes. The date widget may show a locale form such as `11/18/2026`. The pass is the URL and the row text, not the widget's locale text.
+`timeline.png` is the Chrome screenshot of `/?date=2026-11-18&unit=E_ARBRB-1&group=SCOTEX` before any control changes. The date widget may show a locale form such as `11/18/2026`. The pass is the URL, the row text, and the rule 3A panel. Do not commit the screenshot.
 
 ## Cleanup
 

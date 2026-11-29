@@ -162,10 +162,11 @@ for _ in $(seq 1 30); do
 done
 [[ "$ready" == 1 ]] || fail "server did not print the timeline url"
 
-echo "+ curl ${BASE}/?date=2026-11-18&unit=E_ARBRB-1"
+DAY_PATH="/?date=2026-11-18&unit=E_ARBRB-1&group=SCOTEX"
+echo "+ curl ${BASE}${DAY_PATH}"
 page_ready=0
 for _ in $(seq 1 5); do
-	if curl -sf --max-time 120 -D "$EVIDENCE/timeline-cold.headers" -o "$EVIDENCE/timeline-cold.html" "${BASE}/?date=2026-11-18&unit=E_ARBRB-1"; then
+	if curl -sf --max-time 120 -D "$EVIDENCE/timeline-cold.headers" -o "$EVIDENCE/timeline-cold.html" "${BASE}${DAY_PATH}"; then
 		if grep -q "Constraint-unit proxy" "$EVIDENCE/timeline-cold.html" && grep -q "Estimate total" "$EVIDENCE/timeline-cold.html"; then
 			page_ready=1
 			break
@@ -181,8 +182,8 @@ cold_log="$(grep 'load_ms ' "$EVIDENCE/server.log" | head -n 1)"
 echo "cold_server_log ${cold_log}"
 [[ "$cold_log" == *"neso_http_requests "* && "$cold_log" != *"neso_http_requests 0"* ]] || fail "first day view did no NESO HTTP"
 
-echo "+ curl ${BASE}/?date=2026-11-18&unit=E_ARBRB-1"
-curl -sf --max-time 30 -D "$EVIDENCE/timeline-warm.headers" -o "$EVIDENCE/timeline-warm.html" "${BASE}/?date=2026-11-18&unit=E_ARBRB-1"
+echo "+ curl ${BASE}${DAY_PATH}"
+curl -sf --max-time 30 -D "$EVIDENCE/timeline-warm.headers" -o "$EVIDENCE/timeline-warm.html" "${BASE}${DAY_PATH}"
 warm_requests="$(header_value "$EVIDENCE/timeline-warm.headers" "x-http-requests")"
 warm_load="$(header_value "$EVIDENCE/timeline-warm.headers" "x-day-load-ms")"
 echo "warm_x_http_requests ${warm_requests}"
@@ -198,6 +199,8 @@ npm install --prefix "$EVIDENCE" "playwright@${PLAYWRIGHT_VERSION}"
 echo "+ node $SKILL_DIR/scripts/drive-timeline.mjs $BASE $EVIDENCE $EVIDENCE/node_modules/playwright/index.mjs"
 node "$SKILL_DIR/scripts/drive-timeline.mjs" "$BASE" "$EVIDENCE" "$EVIDENCE/node_modules/playwright/index.mjs"
 grep -Fxq "result pass" "$EVIDENCE/timeline.txt" || fail "timeline drive failed"
+require_line "$EVIDENCE/timeline.txt" "timeline_url /?date=2026-11-18&unit=E_ARBRB-1&group=SCOTEX"
+require_line "$EVIDENCE/timeline.txt" "panel_currency absent"
 require_line "$EVIDENCE/timeline.txt" "rule3a notApplied"
 require_line "$EVIDENCE/timeline.txt" "day_ahead SCOTEX at 2026-11-18T15:30:00. Day-ahead limit 3350 MW. Day-ahead flow 3087 MW."
 require_line "$EVIDENCE/timeline.txt" "group_value SCOTEX"

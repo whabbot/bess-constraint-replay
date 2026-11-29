@@ -47,7 +47,7 @@ echo "server_pid $pid"
 echo "server_alive"
 
 base="$(cat "$EVIDENCE/base-url.txt")"
-html="$(curl -sf --max-time 120 "${base}/?date=2026-11-18&unit=E_ARBRB-1")" || fail "day page did not answer"
+html="$(curl -sf --max-time 120 "${base}/?date=2026-11-18&unit=E_ARBRB-1&group=SCOTEX")" || fail "day page did not answer"
 [[ "$html" == *"Constraint-unit proxy"* ]] || fail "day page has no proxy banner"
 echo "day_http 200"
 echo "doctor pass"
