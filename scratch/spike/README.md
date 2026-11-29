@@ -2,7 +2,7 @@
 
 These scripts answer one question. Can a small TypeScript program and a small Python program both reproduce Elexon's published bid volumes for one settlement date, and what does that imply for the backend.
 
-They are not the product. Delete them when `pr-volume` has its own fixture and live check.
+They are not the product. The volume integral now lives in `src/volume.ts`. These files stay as the recorded 2026-11-26 run.
 
 ## Run
 
